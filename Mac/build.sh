@@ -8,7 +8,9 @@ for path in Frames Frames/Mint; do
     done
 done
 mkdir -p "$dir/MacOS" "$dir/Resources"
-swiftc -O -module-cache-path "$PWD/Build/Modules" Mac/main.swift Mac/Language.swift Mac/Vision.swift Mac/Walk.swift Mac/Landing.swift Mac/Stride.swift Mac/Layer.swift Mac/Windows.swift Mac/Objects.swift Mac/Integration.swift Mac/Journey.swift Mac/TravelPreview.swift -o "$dir/MacOS/Pepepet"
+# The bundled arm64 NumPy wheel requires macOS 14. Keep this target
+# independent of the SDK installed on the machine doing the packaging.
+swiftc -target arm64-apple-macosx14.0 -O -module-cache-path "$PWD/Build/Modules" Mac/main.swift Mac/Language.swift Mac/Vision.swift Mac/Walk.swift Mac/Landing.swift Mac/Stride.swift Mac/Layer.swift Mac/Windows.swift Mac/Objects.swift Mac/Integration.swift Mac/Journey.swift Mac/TravelPreview.swift -o "$dir/MacOS/Pepepet"
 bash Vision/package.sh "$dir/Resources"
 mkdir -p "$dir/Resources/LICENSES"
 cp LICENSE LICENSE-ASSETS.md "$dir/Resources/"
@@ -28,6 +30,7 @@ cat > "$dir/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Pepepet</string>
 <key>CFBundleVersion</key><string>6</string>
 <key>CFBundleShortVersionString</key><string>0.5.1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
