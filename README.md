@@ -1,8 +1,19 @@
 # Pepepet
 
-[**English guide**](Docs/Guide.md) · [Руководство на русском](Docs/Guide.ru.md) · [Build for macOS](Docs/Build.md) · [Build for Windows](Docs/Windows.md)
+[**English guide**](Docs/Guide.md) · [Руководство на русском](Docs/Guide.ru.md) · [Latest release](https://github.com/mrdevilson/Pepepet/releases/latest)
 
 Mint and Pirog are animated cats that live on your desktop. Pick one up, drop it on a window and watch it catch the edge with its claws. Move the window and the cat rides along. Minimize it and the cat drops to the next surface.
+
+## Download
+
+| Platform | Ready-to-run app | How to start |
+| --- | --- | --- |
+| macOS 14+ · Apple Silicon | [**Download for Mac**](https://github.com/mrdevilson/Pepepet/releases/latest/download/Pepepet-macOS-arm64.zip) | Unzip, drag `Pepepet.app` into Applications and open it. |
+| Windows 10/11 · x64 preview | [**Download for Windows**](https://github.com/mrdevilson/Pepepet/releases/latest/download/Pepepet-Windows-x64.zip) | Extract the whole ZIP. Open the `Pepepet` folder and double-click `Pepepet.exe`. |
+
+Both downloads include the cats and offline vision models. No Unity or Python installation is needed. The Mac app is ad hoc signed and unnotarized. The Windows app is unsigned. See the [release notes and checksums](https://github.com/mrdevilson/Pepepet/releases/latest) for first-launch details.
+
+English is the default. Right-click the cat and choose **Settings → Language** for Russian, Spanish, Simplified Chinese or German.
 
 <p align="center">
   <img src="Docs/Reading.gif" width="328" alt="Mint and Pirog turn the pages of their books and ask for a treat.">
@@ -15,17 +26,11 @@ Mint and Pirog are animated cats that live on your desktop. Pick one up, drop it
 - **Pick a pace.** Let the cat play on its own, or turn off **Autonomous actions** to keep walks and object reactions. You can still choose a specific animation at any time.
 - **Make room for work.** Keep the cat on top or behind your windows. Right-click the cat or use its menu bar or tray icon to bring up the controls.
 
-## Getting started
+Wallpaper analysis runs locally. The cat uses window positions and sizes without reading the contents of other apps.
 
-| Platform | How to start |
-| --- | --- |
-| macOS on Apple Silicon | [Build the app](Docs/Build.md) and open `Build/Pepepet.app`. |
-| Windows x64 · preview | [Build the Windows folder](Docs/Windows.md) and run `Pepepet.exe` alongside its data files. |
-| Unity Editor | Open `Assets/PepeCat.unity` in Unity 6000.0.80f1, press Play and use ← and → to preview Mint’s 41 clips. Open `Assets/Studio.unity` for Pirog. |
+## Build from source
 
-The two desktop apps share the animation frames rendered in Unity. The repository contains source and models. Building a desktop app also generates the frames and downloads the vision weights. Wallpaper analysis runs locally. The cat uses window positions and sizes without reading the contents of other apps.
-
-English is the default. **Settings → Language** also offers Russian, Spanish, Simplified Chinese and German.
+Follow the [macOS build guide](Docs/Build.md) or [Windows build guide](Docs/Windows.md) to export the shared animation frames and vision models. To preview Mint’s 41 clips in Unity 6000.0.80f1, open `Assets/PepeCat.unity`, press Play and use ← and →. Open `Assets/Studio.unity` for Pirog.
 
 ## Licenses
 

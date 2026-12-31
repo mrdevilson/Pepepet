@@ -6,7 +6,7 @@ The Windows preview runs a native WinForms desktop window. It uses the same Unit
 
 ## Run a packaged copy
 
-1. Extract the **entire** Windows ZIP to a writable folder. Keep `Frames`, `Vision`, `Strings.txt` and `actions.json` beside `Pepepet.exe`.
+1. [Download Pepepet for Windows x64](https://github.com/mrdevilson/Pepepet/releases/latest/download/Pepepet-Windows-x64.zip). Extract the **entire** Windows ZIP to a writable folder. Keep `Frames`, `Vision`, `Strings.txt` and `actions.json` beside `Pepepet.exe`.
 2. Double-click `Pepepet.exe`. The preview is unsigned. A complete package includes the vision runtime, so you do not need Unity or Python to use it.
 3. Right-click the cat or click its notification area icon. Try **Animations → Props → Read a book**, then drag the cat above an open window and let go. Choose **Windows → Climb a window** for the climbing sequence. Leave at least two thirds of the cat’s height above the window.
 4. Choose **Settings → Language** for English, Russian, Spanish, Simplified Chinese or German. Use **Quit Pepepet** to exit.

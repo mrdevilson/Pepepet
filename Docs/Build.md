@@ -2,7 +2,9 @@
 
 [**English guide**](Guide.md) · [Русский](Guide.ru.md) · [Windows build](Windows.md) · [Home](../README.md)
 
-This version targets Apple Silicon. Use Unity 6000.0.80f1 with the Built-in Render Pipeline, the macOS Swift toolchain and Python 3.12. Run these commands from the repository root to install the rig tools in an isolated Python environment.
+To use the app without building it, [download the Mac ZIP](https://github.com/mrdevilson/Pepepet/releases/latest/download/Pepepet-macOS-arm64.zip).
+
+This version targets macOS 14 or later on Apple Silicon. Use Unity 6000.0.80f1 with the Built-in Render Pipeline, the macOS Swift toolchain and Python 3.12. Run these commands from the repository root to install the rig tools in an isolated Python environment.
 
 ```sh
 python3.12 -m venv Build/rig-env

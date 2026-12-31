@@ -8,8 +8,10 @@ Pepepet shows one cat at a time. **Mint** is the green frog cat. **Pirog** is th
 
 ## Start and control the cat
 
-- **macOS** — follow the [Apple Silicon build instructions](Build.md) and open `Build/Pepepet.app`. This is a locally signed build. On first launch the cat appears near the lower right of your screen.
-- **Windows** — follow the [x64 preview instructions](Windows.md). Extract the whole folder before running `Pepepet.exe`. Keep the executable with its assets and helper. See the Windows guide for differences in wallpaper and window handling.
+- **macOS 14 or later on Apple Silicon** — [download the Mac ZIP](https://github.com/mrdevilson/Pepepet/releases/latest/download/Pepepet-macOS-arm64.zip), unzip it, move `Pepepet.app` to Applications and open it. The Mac build has an ad hoc signature and is not notarized. See [Apple’s first-launch guidance](https://support.apple.com/en-us/102445) if you get a warning. The cat appears near the lower right of the screen.
+- **Windows x64 preview** — [download the Windows ZIP](https://github.com/mrdevilson/Pepepet/releases/latest/download/Pepepet-Windows-x64.zip). Extract the entire folder before running `Pepepet.exe`. Keep the executable with its assets and helper. See the [Windows guide](Windows.md) for differences in wallpaper and window handling.
+
+Both packages include the offline models. See the [latest release](https://github.com/mrdevilson/Pepepet/releases/latest) for SHA-256 checksums.
 
 Right-click the cat to open its menu. If another app covers the cat, click the paw in the macOS menu bar or the Pepepet icon in the Windows notification area. Use **Quit Pepepet** to exit.
 
@@ -111,7 +113,7 @@ Open the project in Unity Hub with Unity 6000.0.80f1 and the Built-in Render Pip
 Follow the [build guide](Build.md) for the exact export order and the [Windows instructions](Windows.md) for packaging on Windows. All paths below are relative to the repository root.
 
 - **Pirog.** `Assets/Editor/Sculpt.cs` builds the head and body from smoothly blended distance fields. Rest coordinates in UV0 keep the markings in place. See `Kitten.cs`, `Motion.cs` and `Assets/Velvet.shader` for details, motion curves and shading. Back up hand edits before **Pepepet → Rebuild model and studio**. It overwrites the generated assets and Studio scene.
-- **Mint.** `python3 Model/animate.py` reads `Model/PepeCat-Lite.glb` and builds a short coat, guard hairs, 110 bones, weights and 41 clips. `Model/moves.py` supplies the shared names and timings in `Model/actions.json`. Importing Mint updates the prefab, scene and 3,418 desktop frames. The older `Mint.prefab` exports separately to `Frames/MintLegacy`.
+- **Mint.** `python3 Model/animate.py` reads `Model/PepeCat-Lite.glb` and builds a short coat, guard hairs, 111 bones, weights and 41 clips. `Model/moves.py` supplies the shared names and timings in `Model/actions.json`. Importing Mint updates the prefab, scene and 3,418 desktop frames. The older `Mint.prefab` exports separately to `Frames/MintLegacy`.
 - **Blender.** Run `blender -b --factory-startup --python Model/open_rig.py` with Blender 5.1 after generating `Model/PepeCat-Animated.glb`. The resulting `Model/PepeCat-Animated.blend` has named timeline markers at 60 fps.
 - **Motion checks.** `python3 Model/check_gestures.py` includes the joint, eye, loop and contact checks in `Model/check_motion.py`. Run `python3 Mac/check_frames.py` after rendering. For Unity batch playback, use `-batchmode -projectPath "$PWD" -executeMethod PlayCheck.Run` and add `-pepe` for Mint.
 - **Vision.** `Vision/analyze.py` analyzes the image. `Vision/models.py`, `export.py` and `context.py` pin and convert the models. The macOS UI and geometry live in `Mac/Vision.swift`, `Walk.swift`, `Landing.swift` and `Windows.swift`. After changing mappings, run `Build/vision/runtime/bin/python Vision/catalog.py` and `python3 Vision/reactions.py`. A vocabulary or model change also requires `bash Vision/setup.sh` and a cache version update. After changing only the analyzer on Mac, run `bash Vision/bundle.sh` and `bash Mac/build.sh`. See [third-party notices](../Vision/Notices.txt) and [model notes in Russian](VisionLicenses.md).
