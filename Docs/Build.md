@@ -1,5 +1,7 @@
 # Build Pepepet on macOS
 
+[**English guide**](Guide.md) · [Русский](Guide.ru.md) · [Windows build](Windows.md) · [Home](../README.md)
+
 This version targets Apple Silicon. Use Unity 6000.0.80f1 with the Built-in Render Pipeline, the macOS Swift toolchain and Python 3.12. Run these commands from the repository root to install the rig tools in an isolated Python environment.
 
 ```sh
