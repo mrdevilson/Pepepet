@@ -110,7 +110,7 @@ namespace Pepepet {
             if(now>=refreshAt){
                 refreshAt=now+.105;
                 if(motion.Goal!=null || motion.Support!=null)RefreshEdges();
-                if(!prefs.Front)Native.Layer(Handle,false);
+
             }
             if(now<nextFrame && drawn!=null)return;
             if(!motion.Busy)Decide();
@@ -244,9 +244,13 @@ namespace Pepepet {
         }
         protected override void OnMouseCaptureChanged(EventArgs e){
             base.OnMouseCaptureChanged(e);
-            if(pressed && !Capture && Control.MouseButtons!=MouseButtons.None){
+            if(pressed && !Capture && !closing){
+                // Normal release also clears capture. Let MouseUp process it first.
+                BeginInvoke((Action)delegate{
+                if(!pressed || Capture || closing)return;
                 pressed=false;
                 if(dragging){dragging=false;RefreshEdges();Fall(IntPtr.Zero);}
+                });
             }
         }
     }

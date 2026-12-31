@@ -60,7 +60,8 @@ namespace Pepepet {
         internal static List<Edge> Ledges(Rectangle area,int size,IntPtr testWindow) {
             var edges=new List<Edge>();
             var above=new List<Rectangle>();
-            int self=Process.GetCurrentProcess().Id;
+            int self;
+            using(var process=Process.GetCurrentProcess())self=process.Id;
             var shell=GetShellWindow();
             EnumWindows(delegate(IntPtr h,IntPtr ignored){
                 int pid,cloaked;

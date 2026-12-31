@@ -1,5 +1,11 @@
 name: Windows desktop checks
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      vision:
+        description: 'Also download and export pinned models and check the sample photo'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -24,3 +30,6 @@ jobs:
           path: Build/WinHost/
           retention-days: 3
           if-no-files-found: error
+      - name: Verify the full ONNX pipeline on the bundled photo
+        if: inputs.vision
+        run: ./Windows/models.ps1

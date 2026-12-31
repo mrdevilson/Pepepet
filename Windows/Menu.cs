@@ -17,6 +17,8 @@ namespace Pepepet {
             try{wallpaper=new Wallpaper(desktop,path);}
             catch(ArgumentException){wallpaper=new Wallpaper(desktop,"");}
             catch(IOException){wallpaper=new Wallpaper(desktop,"");}
+            catch(UnauthorizedAccessException){wallpaper=new Wallpaper(desktop,"");}
+            catch(OutOfMemoryException){wallpaper=new Wallpaper(desktop,"");} // GDI+ also reports this for unsupported formats
             var active=wallpaper;
             if(!Wallpaper.Available || !File.Exists(active.FileName))return;
             active.Busy=true;

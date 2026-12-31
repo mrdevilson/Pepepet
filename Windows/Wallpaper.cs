@@ -146,6 +146,12 @@ namespace Pepepet {
                 if(Viewport.Contains(e.Location) && Motion.Distance(stroke.Last(),Pixel(e.Location))>=3)stroke.Add(Pixel(e.Location));
                 RefreshMap();
             };
+            if(world.Busy){
+                var pending=new Timer{Interval=250};
+                pending.Tick+=delegate{if(!world.Busy){pending.Stop();RefreshMap();}};
+                FormClosed+=delegate{pending.Dispose();};
+                pending.Start();
+            }
             RefreshMap();
         }
         void ButtonFor(string text,Action clicked) {
@@ -186,6 +192,7 @@ namespace Pepepet {
                 g.FillRectangle(Brushes.Black,p.X,p.Y,sz.Width+4,sz.Height+2);
                 g.DrawString(text,Font,Brushes.White,p.X+2,p.Y+1);
             }
+            if(world.Busy)g.DrawString(T("Анализ…"),Font,Brushes.Gold,Viewport.Left+6,Viewport.Top+6);
             var line=stroke.Select(View).ToArray();
             using(var pen=new Pen(Color.Gold,3)){
                 if(line.Length>1)g.DrawLines(pen,line);

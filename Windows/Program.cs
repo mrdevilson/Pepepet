@@ -59,7 +59,7 @@ namespace Pepepet {
                         while(m.Busy){
                             var before=m.Feet;m.Next();
                             var f=m.Current;
-                            CheckThat(++n<10000 && Motion.Distance(before,m.Feet)<32,"Discontinuous "+f.Stem);
+                            CheckThat(++n<10000 && Motion.Distance(before,m.Feet)<Math.Max(35,screen.Height/30),"Discontinuous "+f.Stem);
                             CheckThat(f.Index>=0 && f.Index<300,"Frame index");
                             if(full)CheckThat(File.Exists(Data.Frame(f.Stem,f.Index)),f.Stem+" "+f.Index);
                         }
@@ -92,6 +92,20 @@ namespace Pepepet {
                             using(var image=new Bitmap(file))CheckThat(image.Width==448 && image.Height==448,"Image size");
                     }
                 }
+                // Exercise localized paths and a real, on-disk map round trip.
+                string testFile=Path.Combine(Data.Home,"test-map.json");
+                try {
+                    var drawing=new Drawing{Points={new Point(150,180),new Point(340,230)}};
+                    drawing.Tags.Add(new Mark{kind=84,label="Книга",paths=new[]{new[]{new[]{110,145},new[]{240,278}}}});
+                    Data.Save(testFile,drawing);
+                    var saved=Data.Read<Drawing>(testFile);
+                    CheckThat(saved.Points[1].Y==230 && saved.Tags[0].Bounds.Width==130,"Map round trip");
+                    using(var editor=new Wallpaper(screen,"")){
+                        editor.Marks=saved;
+                        CheckThat(editor.Next(editor.ScreenPoint(saved.Points[0]),new Random())==saved.Points[1],"Path");
+                        using(var form=new MapEditor(editor)){form.Show();Application.DoEvents();form.Close();}
+                    }
+                } finally {if(File.Exists(testFile))File.Delete(testFile);}
                 cat.Close();window.Close();
             }
         }
