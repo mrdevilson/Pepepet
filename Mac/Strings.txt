@@ -1,0 +1,325 @@
+# Original (ru) | English | Español | 简体中文 | Deutsch
+Питомец|Pet|Mascota|宠物|Haustier
+Пирожок · рыжий кот|Pirog · Ginger cat|Pirog · Gato naranja|皮罗格 · 橘猫|Pirog · Roter Kater
+Мята · кот-лягушка|Mint · Frog cat|Menta · Gato rana|薄荷 · 青蛙猫|Minze · Froschkatze
+Размер|Size|Tamaño|大小|Größe
+Анимации|Animations|Animaciones|动画|Animationen
+Предметы|Props|Accesorios|道具|Requisiten
+В простое|Idle|En reposo|待机|Im Leerlauf
+Движение|Movement|Movimiento|移动|Bewegung
+Игры|Play|Juegos|玩耍|Spielen
+Отдых и уход|Rest & grooming|Descanso y aseo|休息和清洁|Ruhe und Pflege
+Реакции|Reactions|Reacciones|反应|Reaktionen
+Подхват и падение|Pickup & fall|Alzar y soltar|抱起和下落|Hochheben und Fallen
+Предметы на обоях|Wallpaper objects|Objetos del fondo|壁纸物品|Objekte im Hintergrund
+Открыть карту и отметить предмет…|Open wallpaper and mark objects…|Abrir fondo y marcar objetos…|打开壁纸并标记物品…|Hintergrund öffnen und Objekte markieren…
+Окна|Windows|Ventanas|窗口|Fenster
+Ходить по окнам|Walk on windows|Caminar sobre ventanas|在窗口上行走|Auf Fenstern laufen
+Доступно в режиме «Поверх окон»|Requires Always on Top|Requiere «Siempre visible»|请先选择「始终置顶」|Erfordert „Immer im Vordergrund“
+Спрыгнуть с окна|Jump down|Bajar de la ventana|跳下窗口|Herunterspringen
+Забраться на окно|Climb a window|Trepar a una ventana|爬上窗口|Auf ein Fenster klettern
+Нет места над окном|No space above a window|Sin espacio encima|窗口上方空间不足|Kein Platz über einem Fenster
+Оставьте над окном свободное место по высоте кота.|Leave enough room for the cat above a window.|Deja espacio para el gato encima de la ventana.|请在窗口上方为猫咪留出空间。|Lass über dem Fenster Platz für die Katze.
+Самостоятельные действия|Autonomous actions|Acciones autónomas|自主动作|Selbstständige Aktionen
+Если отключить, останутся прогулки и реакции на предметы.|Off keeps walks and object reactions only.|Al desactivar, solo pasea y reacciona a objetos.|关闭后只会散步和回应物品。|Ausgeschaltet bleiben Spaziergänge und Reaktionen auf Objekte aktiv.
+Настройки|Settings|Ajustes|设置|Einstellungen
+Язык|Language|Idioma|语言|Sprache
+Поверх окон|Always on Top|Siempre visible|始终置顶|Immer im Vordergrund
+На рабочем столе|On Desktop|En el escritorio|在桌面上|Auf dem Schreibtisch
+Перспектива|Perspective|Perspectiva|透视|Perspektive
+Зрение · карта обоев…|Wallpaper map…|Mapa del fondo…|壁纸地图…|Hintergrundkarte…
+Закрыть Pepepet|Quit Pepepet|Salir de Pepepet|退出 Pepepet|Pepepet beenden
+Оглядываться|Look around|Mirar alrededor|环顾四周|Umschauen
+Прогуляться|Walk|Pasear|散步|Spazieren
+Сесть|Sit|Sentarse|坐下|Hinsetzen
+Помахать лапой|Wave|Saludar|挥爪|Winken
+Спать|Sleep|Dormir|睡觉|Schlafen
+Потянуться|Stretch|Estirarse|伸懒腰|Strecken
+Прыгнуть|Jump|Saltar|跳跃|Springen
+Погладить|Pet the cat|Acariciar|抚摸|Streicheln
+Повиснуть на весу|Dangle|Quedar colgando|悬空|Baumeln
+Поднять за шкирку|Lift by the scruff|Alzar por la nuca|拎起后颈|Am Nacken anheben
+Побарахтаться|Squirm|Retorcerse|挣扎|Zappeln
+Падение|Fall|Caer|下落|Fallen
+Приземлиться|Land|Aterrizar|落地|Landen
+Пробежаться|Run|Correr|奔跑|Rennen
+Подкрасться|Sneak|Acechar|潜行|Anschleichen
+Охотничий прыжок|Pounce|Abalanzarse|扑击|Anspringen
+Поиграть с мячом|Play ball|Jugar con la pelota|玩球|Ball spielen
+Поймать бабочку|Catch a butterfly|Atrapar una mariposa|扑蝴蝶|Schmetterling fangen
+Игрушечная мышь|Toy mouse|Ratón de juguete|玩具老鼠|Spielzeugmaus
+Погоняться за хвостом|Chase tail|Perseguir la cola|追尾巴|Schwanz jagen
+Перекатиться|Roll over|Rodar|打滚|Rollen
+Попросить угощение|Ask for a treat|Pedir un premio|讨零食|Um Leckerli bitten
+Помять лапками|Knead|Amasar|踩奶|Treteln
+Умыться|Groom|Asearse|洗脸|Putzen
+Почесать ухо|Scratch ear|Rascarse la oreja|挠耳朵|Ohr kratzen
+Отряхнуться|Shake off|Sacudirse|抖毛|Schütteln
+Чихнуть|Sneeze|Estornudar|打喷嚏|Niesen
+Вздрогнуть|Startle|Sobresaltarse|吓一跳|Erschrecken
+Принюхаться|Sniff|Olfatear|闻一闻|Schnuppern
+Станцевать|Dance|Bailar|跳舞|Tanzen
+Печатать на ноутбуке|Type on a laptop|Escribir en el portátil|敲键盘|Am Laptop tippen
+Позвонить по телефону|Make a call|Llamar por teléfono|打电话|Telefonieren
+Зацепиться лапами|Grab hold|Agarrarse|抓住|Festkrallen
+Карабкаться|Climb|Trepar|攀爬|Klettern
+Подтянуться|Pull up|Subir|爬上去|Hochziehen
+Прислушаться|Listen closely|Escuchar con atención|竖耳倾听|Lauschen
+Задремать|Nod off|Dormitar|打瞌睡|Einnicken
+Обернуться за хвостом|Look back at tail|Mirarse la cola|回头看尾巴|Zum Schwanz schauen
+Потоптаться лапкой|Tap a paw|Dar toques con la pata|轻踏爪子|Mit der Pfote tippen
+Читать книгу|Read a book|Leer un libro|看书|Buch lesen
+Надеть солнцезащитные очки|Put on sunglasses|Ponerse gafas de sol|戴上墨镜|Sonnenbrille aufsetzen
+# Object taxonomy
+Дом и рабочий стол|Home & desk|Hogar y escritorio|家居和办公|Zuhause und Büro
+Растения и природа|Plants & nature|Plantas y naturaleza|植物和自然|Pflanzen und Natur
+Животные и люди|Animals & people|Animales y personas|动物和人物|Tiere und Menschen
+Еда и кухня|Food & kitchen|Comida y cocina|食物和厨房|Essen und Küche
+Улица и транспорт|Outdoors & transport|Calle y transporte|户外和交通|Straßen und Verkehr
+Игры и вещи|Games & accessories|Juegos y objetos|游戏和物品|Spiele und Zubehör
+Ноутбук|Laptop|Portátil|笔记本电脑|Laptop
+Телефон|Phone|Teléfono|手机|Telefon
+Клавиатура|Keyboard|Teclado|键盘|Tastatur
+Мышь|Mouse|Ratón|鼠标|Maus
+Телевизор|TV|Televisor|电视|Fernseher
+Пульт|Remote control|Mando a distancia|遥控器|Fernbedienung
+Книга|Book|Libro|书|Buch
+Часы|Clock|Reloj|时钟|Uhr
+Растение|Plant|Planta|盆栽|Pflanze
+Ваза|Vase|Florero|花瓶|Vase
+Стол|Table|Mesa|桌子|Tisch
+Стул|Chair|Silla|椅子|Stuhl
+Диван|Sofa|Sofá|沙发|Sofa
+Кровать|Bed|Cama|床|Bett
+Медвежонок|Teddy bear|Osito de peluche|泰迪熊|Teddybär
+Ножницы|Scissors|Tijeras|剪刀|Schere
+Фен|Hair dryer|Secador|吹风机|Föhn
+Зубная щётка|Toothbrush|Cepillo de dientes|牙刷|Zahnbürste
+Унитаз|Toilet|Inodoro|马桶|Toilette
+Монитор|Monitor|Monitor|显示器|Monitor
+Наушники|Headphones|Auriculares|耳机|Kopfhörer
+Фотоаппарат|Camera|Cámara|相机|Kamera
+Планшет|Tablet|Tableta|平板电脑|Tablet
+Игровой контроллер|Game controller|Mando de juego|游戏手柄|Gamepad
+Гитара|Guitar|Guitarra|吉他|Gitarre
+Пианино|Piano|Piano|钢琴|Klavier
+Микрофон|Microphone|Micrófono|麦克风|Mikrofon
+Колонка|Speaker|Altavoz|音箱|Lautsprecher
+Настольная лампа|Desk lamp|Flexo|台灯|Schreibtischlampe
+Свеча|Candle|Vela|蜡烛|Kerze
+Камин|Fireplace|Chimenea|壁炉|Kamin
+Подушка|Pillow|Almohada|枕头|Kissen
+Плед|Blanket|Manta|毯子|Decke
+Ковёр|Rug|Alfombra|地毯|Teppich
+Кресло|Armchair|Sillón|扶手椅|Sessel
+Полка|Shelf|Estante|架子|Regal
+Окно|Window|Ventana|窗户|Fenster
+Зеркало|Mirror|Espejo|镜子|Spiegel
+Картина|Painting|Cuadro|画|Gemälde
+Коробка|Box|Caja|纸箱|Karton
+Аквариум|Aquarium|Acuario|鱼缸|Aquarium
+Шкаф|Wardrobe|Armario|衣柜|Schrank
+Дверь|Door|Puerta|门|Tür
+Будильник|Alarm clock|Despertador|闹钟|Wecker
+Блокнот|Notebook|Cuaderno|记事本|Notizbuch
+Цветы|Flowers|Flores|花|Blumen
+Букет|Bouquet|Ramo|花束|Blumenstrauß
+Роза|Rose|Rosa|玫瑰|Rose
+Подсолнух|Sunflower|Girasol|向日葵|Sonnenblume
+Кактус|Cactus|Cactus|仙人掌|Kaktus
+Гриб|Mushroom|Seta|蘑菇|Pilz
+Дерево|Tree|Árbol|树|Baum
+Пальма|Palm tree|Palmera|棕榈树|Palme
+Ёлка|Christmas tree|Árbol de Navidad|圣诞树|Weihnachtsbaum
+Трава|Grass|Hierba|草|Gras
+Листья|Leaves|Hojas|树叶|Blätter
+Сакура|Cherry blossom|Flor de cerezo|樱花|Kirschblüte
+Скала|Cliff|Acantilado|悬崖|Klippe
+Гора|Mountain|Montaña|山|Berg
+Озеро|Lake|Lago|湖|See
+Река|River|Río|河流|Fluss
+Водопад|Waterfall|Cascada|瀑布|Wasserfall
+Море|Sea|Mar|海洋|Meer
+Пляж|Beach|Playa|海滩|Strand
+Снег|Snow|Nieve|雪|Schnee
+Луна|Moon|Luna|月亮|Mond
+Солнце|Sun|Sol|太阳|Sonne
+Звёзды|Stars|Estrellas|星星|Sterne
+Планета|Planet|Planeta|行星|Planet
+Облако|Cloud|Nube|云|Wolke
+Радуга|Rainbow|Arcoíris|彩虹|Regenbogen
+Камень|Rock|Piedra|石头|Stein
+Костёр|Campfire|Hoguera|篝火|Lagerfeuer
+Снежинка|Snowflake|Copo de nieve|雪花|Schneeflocke
+Молния|Lightning|Rayo|闪电|Blitz
+Человек|Person|Persona|人|Person
+Птица|Bird|Pájaro|鸟|Vogel
+Кошка|Cat|Gato|猫|Katze
+Собака|Dog|Perro|狗|Hund
+Лошадь|Horse|Caballo|马|Pferd
+Овца|Sheep|Oveja|羊|Schaf
+Корова|Cow|Vaca|牛|Kuh
+Слон|Elephant|Elefante|大象|Elefant
+Медведь|Bear|Oso|熊|Bär
+Зебра|Zebra|Cebra|斑马|Zebra
+Жираф|Giraffe|Jirafa|长颈鹿|Giraffe
+Бабочка|Butterfly|Mariposa|蝴蝶|Schmetterling
+Рыба|Fish|Pez|鱼|Fisch
+Кролик|Rabbit|Conejo|兔子|Kaninchen
+Лиса|Fox|Zorro|狐狸|Fuchs
+Волк|Wolf|Lobo|狼|Wolf
+Олень|Deer|Ciervo|鹿|Hirsch
+Белка|Squirrel|Ardilla|松鼠|Eichhörnchen
+Панда|Panda|Panda|熊猫|Panda
+Тигр|Tiger|Tigre|老虎|Tiger
+Лягушка|Frog|Rana|青蛙|Frosch
+Пчела|Bee|Abeja|蜜蜂|Biene
+Сова|Owl|Búho|猫头鹰|Eule
+Кит|Whale|Ballena|鲸鱼|Wal
+Дельфин|Dolphin|Delfín|海豚|Delfin
+Бутылка|Bottle|Botella|瓶子|Flasche
+Бокал|Wine glass|Copa|酒杯|Weinglas
+Чашка|Cup|Taza|杯子|Tasse
+Вилка|Fork|Tenedor|叉子|Gabel
+Нож|Knife|Cuchillo|刀|Messer
+Ложка|Spoon|Cuchara|勺子|Löffel
+Миска|Bowl|Cuenco|碗|Schüssel
+Банан|Banana|Plátano|香蕉|Banane
+Яблоко|Apple|Manzana|苹果|Apfel
+Бутерброд|Sandwich|Sándwich|三明治|Sandwich
+Апельсин|Orange|Naranja|橙子|Orange
+Брокколи|Broccoli|Brócoli|西兰花|Brokkoli
+Морковь|Carrot|Zanahoria|胡萝卜|Karotte
+Хот-дог|Hot dog|Perrito caliente|热狗|Hotdog
+Пицца|Pizza|Pizza|披萨|Pizza
+Пончик|Doughnut|Dónut|甜甜圈|Donut
+Торт|Cake|Pastel|蛋糕|Torte
+Микроволновка|Microwave|Microondas|微波炉|Mikrowelle
+Духовка|Oven|Horno|烤箱|Backofen
+Тостер|Toaster|Tostadora|烤面包机|Toaster
+Раковина|Sink|Fregadero|水槽|Spüle
+Холодильник|Fridge|Nevera|冰箱|Kühlschrank
+Машина|Car|Coche|汽车|Auto
+Велосипед|Bicycle|Bicicleta|自行车|Fahrrad
+Мотоцикл|Motorcycle|Moto|摩托车|Motorrad
+Самолёт|Airplane|Avión|飞机|Flugzeug
+Автобус|Bus|Autobús|公共汽车|Bus
+Поезд|Train|Tren|火车|Zug
+Грузовик|Truck|Camión|卡车|Lkw
+Лодка|Boat|Barco|船|Boot
+Светофор|Traffic light|Semáforo|红绿灯|Ampel
+Гидрант|Fire hydrant|Hidrante|消防栓|Hydrant
+Стоп|Stop sign|Señal de stop|停车标志|Stoppschild
+Паркомат|Parking meter|Parquímetro|停车计时器|Parkuhr
+Скамейка|Bench|Banco|长椅|Bank
+Мост|Bridge|Puente|桥|Brücke
+Маяк|Lighthouse|Faro|灯塔|Leuchtturm
+Небоскрёб|Skyscraper|Rascacielos|摩天大楼|Wolkenkratzer
+Замок|Castle|Castillo|城堡|Schloss
+Палатка|Tent|Tienda de campaña|帐篷|Zelt
+Фонарь|Streetlight|Farola|路灯|Straßenlaterne
+Дом|House|Casa|房子|Haus
+Рюкзак|Backpack|Mochila|背包|Rucksack
+Зонт|Umbrella|Paraguas|雨伞|Regenschirm
+Сумка|Handbag|Bolso|手提包|Handtasche
+Галстук|Tie|Corbata|领带|Krawatte
+Чемодан|Suitcase|Maleta|行李箱|Koffer
+Фрисби|Frisbee|Disco volador|飞盘|Frisbee
+Лыжи|Skis|Esquís|滑雪板|Skier
+Сноуборд|Snowboard|Tabla de snowboard|单板滑雪板|Snowboard
+Мяч|Ball|Pelota|球|Ball
+Воздушный змей|Kite|Cometa|风筝|Drachen
+Бита|Baseball bat|Bate|棒球棒|Baseballschläger
+Перчатка|Glove|Guante|手套|Handschuh
+Скейтборд|Skateboard|Monopatín|滑板|Skateboard
+Сёрф|Surfboard|Tabla de surf|冲浪板|Surfbrett
+Ракетка|Racket|Raqueta|球拍|Schläger
+Клубок|Ball of yarn|Ovillo de lana|毛线球|Wollknäuel
+Воздушный шар|Balloon|Globo|气球|Luftballon
+Подарок|Gift|Regalo|礼物|Geschenk
+# Scene labels and map tools
+Гостиная|Living room|Sala de estar|客厅|Wohnzimmer
+Спальня|Bedroom|Dormitorio|卧室|Schlafzimmer
+Кухня|Kitchen|Cocina|厨房|Küche
+Рабочее место|Workspace|Zona de trabajo|工作区|Arbeitsplatz
+Спортзал|Gym|Gimnasio|健身房|Fitnessstudio
+Горы|Mountains|Montañas|群山|Berge
+Лес|Forest|Bosque|森林|Wald
+Зима|Winter|Invierno|冬天|Winter
+Под водой|Underwater|Bajo el agua|水下|Unter Wasser
+Космос|Space|Espacio|太空|Weltraum
+Город|City|Ciudad|城市|Stadt
+Пейзаж|Landscape|Paisaje|风景|Landschaft
+Животные|Animals|Animales|动物|Tiere
+Портрет|Portrait|Retrato|肖像|Porträt
+Иллюстрация|Illustration|Ilustración|插画|Illustration
+Абстракция|Abstract|Abstracto|抽象|Abstrakt
+Не определена|Unknown|Sin identificar|未知|Unbekannt
+Сиденье занято|Seat occupied|Asiento ocupado|座位已占用|Platz besetzt
+Мало места или низкая уверенность|Too little space or low confidence|Poco espacio o baja confianza|空间不足或置信度低|Zu eng oder unsicher
+Сиденье не видно|Seat not visible|Asiento no visible|看不到座位|Sitzfläche nicht sichtbar
+Нет свободного места|No free space|No hay espacio|没有空间|Kein Platz
+Край экрана|Screen edge|Borde de pantalla|屏幕边缘|Bildschirmrand
+Моя зона|My area|Mi zona|我的区域|Mein Bereich
+Мой путь|My path|Mi ruta|我的路线|Mein Weg
+Моя точка|My spot|Mi punto|我的位置|Mein Platz
+Убрать отметку|Remove marker|Quitar marca|删除标记|Markierung entfernen
+Отметить предмет|Mark object|Marcar objeto|标记物品|Objekt markieren
+Не удалось сохранить отметку|Could not save marker|No se pudo guardar la marca|无法保存标记|Markierung konnte nicht gespeichert werden
+Для запуска выберите «Мои обои».|Choose My Wallpaper to start.|Elige «Mi fondo» para empezar.|选择「我的壁纸」以开始。|Zum Start „Mein Bild“ wählen.
+Нет безопасного места рядом. Нажмите «Точка / путь» и укажите место рядом с предметом.|Use Point / Path to mark a safe spot near the object.|Usa «Punto / Ruta» para indicar un sitio seguro cercano.|请用「点 / 路线」在物品附近选择安全位置。|Mit „Punkt / Weg“ einen sicheren Platz am Objekt markieren.
+Для действия укажите место рядом с предметом и нажмите на его название.|Mark a spot near the object, then click its name.|Marca un lugar cerca del objeto y pulsa su nombre.|在物品附近标记位置，然后点击物品名称。|Platz am Objekt markieren, dann auf den Namen klicken.
+Карта обоев|Wallpaper map|Mapa del fondo|壁纸地图|Hintergrundkarte
+Пример|Example|Ejemplo|示例|Beispiel
+Мои обои|My Wallpaper|Mi fondo|我的壁纸|Mein Bild
+Открыть…|Open…|Abrir…|打开…|Öffnen…
+Маски|Masks|Máscaras|蒙版|Masken
+Места|Spots|Lugares|位置|Plätze
+Глубина|Depth|Profundidad|深度|Tiefe
+Кот|Cat|Gato|猫|Katze
+ОКРУЖЕНИЕ|SCENE|ENTORNO|场景|UMGEBUNG
+ПРЕДМЕТЫ|OBJECTS|OBJETOS|物品|OBJEKTE
+МЕСТО ДЛЯ КОТА|CAT POSITION|POSICIÓN DEL GATO|猫的位置|PLATZ FÜR DIE KATZE
+Посадить на рабочий стол|Place on desktop|Colocar en el escritorio|放到桌面上|Auf Schreibtisch setzen
+Анализировать заново|Analyze again|Volver a analizar|重新分析|Erneut analysieren
+Анализ…|Analyzing…|Analizando…|分析中…|Analyse läuft…
+Укажите место на фото|Pick a spot on the image|Elige un sitio en la foto|在图片中选择位置|Platz im Bild wählen
+Отмена|Cancel|Cancelar|取消|Abbrechen
+Точка / путь|Point / Path|Punto / Ruta|点 / 路线|Punkt / Weg
+Зона|Area|Zona|区域|Bereich
+Уложить спать|Put to sleep|Acostar|让猫睡觉|Schlafen legen
+Посадить|Sit up|Sentar|让猫坐下|Hinsetzen
+Уложить на рабочем столе|Sleep on desktop|Dormir en el escritorio|在桌面上睡觉|Auf Schreibtisch schlafen
+Гостиная · пример|Living room · Example|Sala de estar · Ejemplo|客厅 · 示例|Wohnzimmer · Beispiel
+Ошибка чтения файла|Could not read file|Error al leer el archivo|无法读取文件|Datei nicht lesbar
+Нет данных|No data|Sin datos|无数据|Keine Daten
+Реакция|Reaction|Reacción|反应|Reaktion
+вручную|manual|manual|手动|manuell
+Приблизительная оценка TinyCLIP|TinyCLIP estimate|Estimación de TinyCLIP|TinyCLIP 估计值|TinyCLIP-Schätzung
+Предметы не найдены|No objects found|No se encontraron objetos|未检测到物品|Keine Objekte gefunden
+Из кеша|Cached|En caché|缓存|Aus Cache
+мс|ms|ms|毫秒|ms
+пик|peak|máximo|峰值|Spitze
+МиБ|MiB|MiB|MiB|MiB
+Анализатор при первом запуске|First analysis|Primer análisis|首次分析|Erste Analyse
+Без декодирования фото в окне.|Excludes image decoding.|No incluye la decodificación de la imagen.|不含图片解码时间。|Ohne Bilddekodierung.
+Не удалось прочитать обои. Выберите статичную фотографию через «Открыть».|Cannot read this wallpaper. Use Open to choose a still image.|No se pudo leer el fondo. Elige una imagen estática con «Abrir».|无法读取壁纸。请用「打开」选择静态图片。|Hintergrund nicht lesbar. Über „Öffnen“ ein Standbild auswählen.
+Слишком узкое изображение.|Image is too narrow.|La imagen es demasiado estrecha.|图片太窄。|Bild ist zu schmal.
+Анализатор завершился с кодом|Analysis stopped with code|Análisis detenido con código|分析程序退出，代码|Analyse beendet mit Code
+Попробуйте другой файл.|Try another file.|Prueba con otro archivo.|请尝试其他文件。|Andere Datei ausprobieren.
+Кот не помещается. Оставьте место для головы сверху и немного отступите от края.|Leave room above the cat’s head and move away from the edge.|Deja espacio sobre la cabeza del gato y aléjate del borde.|请在猫咪头顶留出空间，并远离边缘。|Platz über dem Kopf lassen und etwas Abstand vom Rand halten.
+Обведите область вокруг места прогулки.|Draw around the walking area.|Rodea la zona de paseo.|圈出散步区域。|Den Laufbereich umzeichnen.
+Не удалось найти место внутри контура. Обведите область шире.|No space inside. Draw a larger area.|No hay espacio. Dibuja una zona mayor.|内部空间不足，请扩大区域。|Kein Platz innerhalb der Linie. Größeren Bereich zeichnen.
+Удерживая кнопку мыши, обведите зону. Контур замкнётся при отпускании.|Drag to outline an area. Release to close it.|Arrastra para dibujar una zona. Suelta para cerrarla.|按住鼠标圈选区域，松开即可闭合。|Mit gedrückter Maustaste zeichnen. Zum Schließen loslassen.
+Нажмите «Точка / путь» и нарисуйте маршрут или выберите «Зона» и обведите область.|Use Point / Path to draw a route or Area to outline a region.|Usa «Punto / Ruta» para dibujar una ruta o «Zona» para delimitar una región.|用「点 / 路线」绘制路线，或用「区域」圈选范围。|Mit „Punkt / Weg“ eine Route zeichnen oder mit „Bereich“ eine Fläche umranden.
+Система не вернула файл обоев. Откройте статичное изображение вручную.|Wallpaper file unavailable. Open a still image manually.|Fondo no disponible. Abre una imagen estática manualmente.|无法获取壁纸文件，请手动打开静态图片。|Hintergrunddatei nicht verfügbar. Ein Standbild manuell öffnen.
+Обведите свободную область мышью. Кот будет выбирать места внутри неё.|Outline a free area. The cat will choose spots inside it.|Delimita una zona libre. El gato elegirá lugares en su interior.|圈出空闲区域，猫咪会在里面选择位置。|Freien Bereich umzeichnen. Die Katze sucht sich dort Plätze aus.
+Щёлкните для посадки или зажмите кнопку и нарисуйте любой путь. Замкнутый контур создаёт зону.|Click to place the cat or drag to draw a path. Close the path to create an area.|Haz clic para colocar al gato o arrastra para trazar una ruta. Ciérrala para crear una zona.|点击放置猫咪，拖动绘制路线，闭合路线可创建区域。|Zum Platzieren klicken oder einen Weg ziehen. Ein geschlossener Weg ergibt einen Bereich.
+Включите «Места», чтобы видеть границы прогулки.|Turn on Spots to show walking limits.|Activa «Lugares» para ver los límites del paseo.|开启「位置」以显示散步范围。|„Plätze“ einschalten, um die Grenzen zu sehen.
+Свободной мебели не видно. Выбран край экрана. Нарисуйте свой путь или обведите зону.|No free surface found. Using the screen edge. Draw a path or outline an area.|Sin superficie libre. Se usará el borde de pantalla. Traza una ruta o una zona.|未发现可用平面，已选择屏幕边缘。请绘制路线或圈选区域。|Keine freie Fläche gefunden. Bildschirmrand gewählt. Weg oder Bereich zeichnen.
+Кот гуляет внутри выделенной зоны. Щёлкните внутри, чтобы изменить точку посадки.|The cat stays in the selected area. Click inside to move the landing spot.|El gato pasea en la zona seleccionada. Haz clic dentro para cambiar su posición.|猫咪会在选定区域内散步。点击区域内可更改落点。|Die Katze bleibt im Bereich. Hineinklicken, um den Landeplatz zu ändern.
+Точка — положение лап. Нарисуйте путь или замкните контур, чтобы кот гулял внутри зоны.|The dot marks the paws. Draw a path or close the outline for free movement inside.|El punto marca las patas. Traza una ruta o cierra el contorno para pasear dentro.|圆点表示爪子位置。绘制路线或闭合轮廓，让猫咪在其中散步。|Der Punkt markiert die Pfoten. Weg zeichnen oder Umriss für freie Bewegung schließen.
+Доступно для статического фона, открытого через «Мои обои»|Available for still images opened with My Wallpaper|Disponible para imágenes fijas abiertas con «Mi fondo»|适用于通过「我的壁纸」打开的静态背景|Für über „Mein Bild“ geöffnete Standbilder verfügbar
+Обработка на этом Mac. Изображение остаётся на компьютере.|Processing on this Mac. Your image stays on this computer.|Análisis en este Mac. La imagen permanece en el equipo.|分析在本机上进行，图片不会离开电脑。|Lokale Verarbeitung. Das Bild bleibt auf diesem Mac.
+Относительная оценка среди 17 сцен. Итог учитывает также распознанные предметы.|Relative score across 17 scenes. Detected objects also affect the result.|Puntuación relativa entre 17 escenas. Los objetos también influyen.|17 种场景的相对评分。结果还会考虑识别到的物品。|Relativer Wert für 17 Szenen. Erkannte Objekte beeinflussen das Ergebnis.
+Нажмите на название предмета для реакции. Правый клик по картинке — добавить свою отметку.|Click an object name for a reaction. Right-click the image to add a marker.|Pulsa un nombre para ver la reacción. Haz clic derecho en la imagen para añadir una marca.|点击物品名称触发反应。右键点击图片添加标记。|Für eine Reaktion auf den Objektnamen klicken. Rechtsklick ins Bild fügt eine Markierung hinzu.

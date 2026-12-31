@@ -1,0 +1,1122 @@
+[
+ {
+  "kind": 73,
+  "label": "Ноутбук",
+  "prompt": "laptop computer",
+  "action": "Typing",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 77,
+  "label": "Телефон",
+  "prompt": "smartphone",
+  "action": "Call",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 76,
+  "label": "Клавиатура",
+  "prompt": "computer keyboard",
+  "action": "Typing",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 74,
+  "label": "Мышь",
+  "prompt": "computer mouse",
+  "action": "Mouse",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 72,
+  "label": "Телевизор",
+  "prompt": "television",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 75,
+  "label": "Пульт",
+  "prompt": "remote control",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 84,
+  "label": "Книга",
+  "prompt": "book",
+  "action": "Read",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 85,
+  "label": "Часы",
+  "prompt": "clock",
+  "action": "Startle",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 64,
+  "label": "Растение",
+  "prompt": "potted plant",
+  "action": "Sniff",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 86,
+  "label": "Ваза",
+  "prompt": "flower vase",
+  "action": "Sniff",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 67,
+  "label": "Стол",
+  "prompt": "dining table",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 62,
+  "label": "Стул",
+  "prompt": "chair",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 63,
+  "label": "Диван",
+  "prompt": "couch",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 65,
+  "label": "Кровать",
+  "prompt": "bed",
+  "action": "Sleep",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 88,
+  "label": "Медвежонок",
+  "prompt": "teddy bear",
+  "action": "Pet",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 87,
+  "label": "Ножницы",
+  "prompt": "scissors",
+  "action": "Startle",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 89,
+  "label": "Фен",
+  "prompt": "hair dryer",
+  "action": "Shake",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 90,
+  "label": "Зубная щётка",
+  "prompt": "toothbrush",
+  "action": "Wash",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 70,
+  "label": "Унитаз",
+  "prompt": "toilet",
+  "action": "Sneak",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 101,
+  "label": "Монитор",
+  "prompt": "desktop computer monitor",
+  "action": "Typing",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 102,
+  "label": "Наушники",
+  "prompt": "headphones",
+  "action": "Dance",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 103,
+  "label": "Фотоаппарат",
+  "prompt": "camera",
+  "action": "Wave",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 104,
+  "label": "Планшет",
+  "prompt": "tablet computer",
+  "action": "Typing",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 105,
+  "label": "Игровой контроллер",
+  "prompt": "game controller",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 106,
+  "label": "Гитара",
+  "prompt": "guitar",
+  "action": "Dance",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 107,
+  "label": "Пианино",
+  "prompt": "piano",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 108,
+  "label": "Микрофон",
+  "prompt": "microphone",
+  "action": "Dance",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 109,
+  "label": "Колонка",
+  "prompt": "speaker",
+  "action": "Dance",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 110,
+  "label": "Настольная лампа",
+  "prompt": "desk lamp",
+  "action": "Sniff",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 111,
+  "label": "Свеча",
+  "prompt": "candle",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 112,
+  "label": "Камин",
+  "prompt": "fireplace",
+  "action": "Sleep",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 113,
+  "label": "Подушка",
+  "prompt": "pillow",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 114,
+  "label": "Плед",
+  "prompt": "folded blanket",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 115,
+  "label": "Ковёр",
+  "prompt": "rug",
+  "action": "Roll",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 116,
+  "label": "Кресло",
+  "prompt": "armchair",
+  "action": "Stretch",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 117,
+  "label": "Полка",
+  "prompt": "wooden shelf",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 118,
+  "label": "Окно",
+  "prompt": "window",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 119,
+  "label": "Зеркало",
+  "prompt": "mirror",
+  "action": "Wave",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 120,
+  "label": "Картина",
+  "prompt": "framed painting",
+  "action": "Sit",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 121,
+  "label": "Коробка",
+  "prompt": "cardboard box",
+  "action": "Pounce",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 122,
+  "label": "Аквариум",
+  "prompt": "fish tank",
+  "action": "Sneak",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 123,
+  "label": "Шкаф",
+  "prompt": "wardrobe",
+  "action": "Sniff",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 124,
+  "label": "Дверь",
+  "prompt": "door",
+  "action": "Sniff",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 125,
+  "label": "Будильник",
+  "prompt": "alarm clock",
+  "action": "Startle",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 126,
+  "label": "Блокнот",
+  "prompt": "paper notebook",
+  "action": "Knead",
+  "group": "Дом и рабочий стол"
+ },
+ {
+  "kind": 127,
+  "label": "Цветы",
+  "prompt": "flowers in bloom",
+  "action": "Sniff",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 128,
+  "label": "Букет",
+  "prompt": "bouquet of flowers",
+  "action": "Sniff",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 129,
+  "label": "Роза",
+  "prompt": "rose flower",
+  "action": "Sniff",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 130,
+  "label": "Подсолнух",
+  "prompt": "sunflower",
+  "action": "Sniff",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 131,
+  "label": "Кактус",
+  "prompt": "cactus",
+  "action": "Sneak",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 132,
+  "label": "Гриб",
+  "prompt": "mushroom",
+  "action": "Sniff",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 133,
+  "label": "Дерево",
+  "prompt": "tree",
+  "action": "Scratch",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 134,
+  "label": "Пальма",
+  "prompt": "palm tree",
+  "action": "Stretch",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 135,
+  "label": "Ёлка",
+  "prompt": "christmas tree",
+  "action": "Ball",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 136,
+  "label": "Трава",
+  "prompt": "green grass",
+  "action": "Roll",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 137,
+  "label": "Листья",
+  "prompt": "leaves",
+  "action": "Pounce",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 138,
+  "label": "Сакура",
+  "prompt": "cherry blossom",
+  "action": "Sniff",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 139,
+  "label": "Скала",
+  "prompt": "cliff",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 140,
+  "label": "Гора",
+  "prompt": "mountain peak",
+  "action": "Stretch",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 141,
+  "label": "Озеро",
+  "prompt": "lake",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 142,
+  "label": "Река",
+  "prompt": "river",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 143,
+  "label": "Водопад",
+  "prompt": "waterfall",
+  "action": "Shake",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 144,
+  "label": "Море",
+  "prompt": "ocean waves",
+  "action": "Shake",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 145,
+  "label": "Пляж",
+  "prompt": "sandy beach",
+  "action": "Shades",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 146,
+  "label": "Снег",
+  "prompt": "snow",
+  "action": "Sneeze",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 147,
+  "label": "Луна",
+  "prompt": "moon",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 148,
+  "label": "Солнце",
+  "prompt": "sunset",
+  "action": "Shades",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 149,
+  "label": "Звёзды",
+  "prompt": "starry sky",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 150,
+  "label": "Планета",
+  "prompt": "planet",
+  "action": "Ball",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 151,
+  "label": "Облако",
+  "prompt": "cloud",
+  "action": "Sleep",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 152,
+  "label": "Радуга",
+  "prompt": "rainbow",
+  "action": "Dance",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 153,
+  "label": "Камень",
+  "prompt": "rock",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 154,
+  "label": "Костёр",
+  "prompt": "campfire",
+  "action": "Sit",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 155,
+  "label": "Снежинка",
+  "prompt": "snowflake",
+  "action": "Pounce",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 156,
+  "label": "Молния",
+  "prompt": "lightning bolt",
+  "action": "Startle",
+  "group": "Растения и природа"
+ },
+ {
+  "kind": 1,
+  "label": "Человек",
+  "prompt": "person",
+  "action": "Wave",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 16,
+  "label": "Птица",
+  "prompt": "bird",
+  "action": "Sneak",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 17,
+  "label": "Кошка",
+  "prompt": "cat",
+  "action": "Wave",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 18,
+  "label": "Собака",
+  "prompt": "dog",
+  "action": "Startle",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 19,
+  "label": "Лошадь",
+  "prompt": "horse",
+  "action": "Wave",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 20,
+  "label": "Овца",
+  "prompt": "sheep",
+  "action": "Pet",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 21,
+  "label": "Корова",
+  "prompt": "cow",
+  "action": "Sniff",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 22,
+  "label": "Слон",
+  "prompt": "elephant",
+  "action": "Startle",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 23,
+  "label": "Медведь",
+  "prompt": "bear",
+  "action": "Sneak",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 24,
+  "label": "Зебра",
+  "prompt": "zebra",
+  "action": "Wave",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 25,
+  "label": "Жираф",
+  "prompt": "giraffe",
+  "action": "Stretch",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 157,
+  "label": "Бабочка",
+  "prompt": "butterfly",
+  "action": "Butterfly",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 158,
+  "label": "Рыба",
+  "prompt": "fish",
+  "action": "Pounce",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 159,
+  "label": "Кролик",
+  "prompt": "rabbit",
+  "action": "Sniff",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 160,
+  "label": "Лиса",
+  "prompt": "fox",
+  "action": "Sneak",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 161,
+  "label": "Волк",
+  "prompt": "wolf",
+  "action": "Startle",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 162,
+  "label": "Олень",
+  "prompt": "deer",
+  "action": "Sit",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 163,
+  "label": "Белка",
+  "prompt": "squirrel",
+  "action": "Pounce",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 164,
+  "label": "Панда",
+  "prompt": "panda",
+  "action": "Roll",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 165,
+  "label": "Тигр",
+  "prompt": "tiger",
+  "action": "Startle",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 166,
+  "label": "Лягушка",
+  "prompt": "frog",
+  "action": "Wave",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 167,
+  "label": "Пчела",
+  "prompt": "bee",
+  "action": "Butterfly",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 168,
+  "label": "Сова",
+  "prompt": "owl",
+  "action": "Sit",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 169,
+  "label": "Кит",
+  "prompt": "whale",
+  "action": "Sit",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 170,
+  "label": "Дельфин",
+  "prompt": "dolphin",
+  "action": "Wave",
+  "group": "Животные и люди"
+ },
+ {
+  "kind": 44,
+  "label": "Бутылка",
+  "prompt": "bottle",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 46,
+  "label": "Бокал",
+  "prompt": "wine glass",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 47,
+  "label": "Чашка",
+  "prompt": "cup",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 48,
+  "label": "Вилка",
+  "prompt": "fork",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 49,
+  "label": "Нож",
+  "prompt": "knife",
+  "action": "Sneak",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 50,
+  "label": "Ложка",
+  "prompt": "spoon",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 51,
+  "label": "Миска",
+  "prompt": "bowl",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 52,
+  "label": "Банан",
+  "prompt": "banana",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 53,
+  "label": "Яблоко",
+  "prompt": "apple",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 54,
+  "label": "Бутерброд",
+  "prompt": "sandwich",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 55,
+  "label": "Апельсин",
+  "prompt": "orange",
+  "action": "Ball",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 56,
+  "label": "Брокколи",
+  "prompt": "broccoli",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 57,
+  "label": "Морковь",
+  "prompt": "carrot",
+  "action": "Sniff",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 58,
+  "label": "Хот-дог",
+  "prompt": "hot dog",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 59,
+  "label": "Пицца",
+  "prompt": "pizza",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 60,
+  "label": "Пончик",
+  "prompt": "donut",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 61,
+  "label": "Торт",
+  "prompt": "cake",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 78,
+  "label": "Микроволновка",
+  "prompt": "microwave oven",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 79,
+  "label": "Духовка",
+  "prompt": "oven",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 80,
+  "label": "Тостер",
+  "prompt": "toaster",
+  "action": "Startle",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 81,
+  "label": "Раковина",
+  "prompt": "sink",
+  "action": "Wash",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 82,
+  "label": "Холодильник",
+  "prompt": "refrigerator",
+  "action": "Beg",
+  "group": "Еда и кухня"
+ },
+ {
+  "kind": 3,
+  "label": "Машина",
+  "prompt": "car",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 2,
+  "label": "Велосипед",
+  "prompt": "bicycle",
+  "action": "Sniff",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 4,
+  "label": "Мотоцикл",
+  "prompt": "motorcycle",
+  "action": "Startle",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 5,
+  "label": "Самолёт",
+  "prompt": "airplane",
+  "action": "Wave",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 6,
+  "label": "Автобус",
+  "prompt": "bus",
+  "action": "Wave",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 7,
+  "label": "Поезд",
+  "prompt": "train",
+  "action": "Wave",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 8,
+  "label": "Грузовик",
+  "prompt": "truck",
+  "action": "Startle",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 9,
+  "label": "Лодка",
+  "prompt": "boat",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 10,
+  "label": "Светофор",
+  "prompt": "traffic light",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 11,
+  "label": "Гидрант",
+  "prompt": "fire hydrant",
+  "action": "Sniff",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 13,
+  "label": "Стоп",
+  "prompt": "stop sign",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 14,
+  "label": "Паркомат",
+  "prompt": "parking meter",
+  "action": "Sniff",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 15,
+  "label": "Скамейка",
+  "prompt": "bench",
+  "action": "Stretch",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 171,
+  "label": "Мост",
+  "prompt": "bridge",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 172,
+  "label": "Маяк",
+  "prompt": "lighthouse",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 173,
+  "label": "Небоскрёб",
+  "prompt": "skyscraper",
+  "action": "Stretch",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 174,
+  "label": "Замок",
+  "prompt": "castle",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 175,
+  "label": "Палатка",
+  "prompt": "camping tent",
+  "action": "Sleep",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 176,
+  "label": "Фонарь",
+  "prompt": "street light",
+  "action": "Butterfly",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 177,
+  "label": "Дом",
+  "prompt": "house",
+  "action": "Sit",
+  "group": "Улица и транспорт"
+ },
+ {
+  "kind": 27,
+  "label": "Рюкзак",
+  "prompt": "backpack",
+  "action": "Sniff",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 28,
+  "label": "Зонт",
+  "prompt": "umbrella",
+  "action": "Shake",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 31,
+  "label": "Сумка",
+  "prompt": "handbag",
+  "action": "Sniff",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 32,
+  "label": "Галстук",
+  "prompt": "necktie",
+  "action": "Pounce",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 33,
+  "label": "Чемодан",
+  "prompt": "suitcase",
+  "action": "Knead",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 34,
+  "label": "Фрисби",
+  "prompt": "frisbee",
+  "action": "Pounce",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 35,
+  "label": "Лыжи",
+  "prompt": "skis",
+  "action": "Stretch",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 36,
+  "label": "Сноуборд",
+  "prompt": "snowboard",
+  "action": "Roll",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 37,
+  "label": "Мяч",
+  "prompt": "sports ball",
+  "action": "Ball",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 38,
+  "label": "Воздушный змей",
+  "prompt": "kite",
+  "action": "Butterfly",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 39,
+  "label": "Бита",
+  "prompt": "baseball bat",
+  "action": "Sniff",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 40,
+  "label": "Перчатка",
+  "prompt": "baseball glove",
+  "action": "Knead",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 41,
+  "label": "Скейтборд",
+  "prompt": "skateboard",
+  "action": "Roll",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 42,
+  "label": "Сёрф",
+  "prompt": "surfboard",
+  "action": "Shake",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 43,
+  "label": "Ракетка",
+  "prompt": "tennis racket",
+  "action": "Ball",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 178,
+  "label": "Клубок",
+  "prompt": "ball of yarn",
+  "action": "Ball",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 179,
+  "label": "Воздушный шар",
+  "prompt": "balloon",
+  "action": "Pounce",
+  "group": "Игры и вещи"
+ },
+ {
+  "kind": 180,
+  "label": "Подарок",
+  "prompt": "wrapped gift",
+  "action": "Sniff",
+  "group": "Игры и вещи"
+ }
+]

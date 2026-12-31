@@ -1,0 +1,161 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+// Share the physical props with Pirog. The two skeletons have very different
+// proportions so sample the prop joints only and pose the orange cat separately.
+public partial class Kitten
+{
+    [MenuItem("Pepepet/Render Pirog desk reactions")]
+    public static void DesktopReactions(){
+        if(!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
+        EditorSceneManager.OpenScene(Scene);
+        var orange=UnityEngine.Object.FindFirstObjectByType<Pirog>().gameObject;
+        var player=orange.GetComponent<Animation>();
+        var spine=orange.transform.Find("Spine");
+        var green=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"PepeCat.prefab"));
+        var source=green.GetComponent<Animation>();
+        var rig=green.transform.Find("Root");
+        var props=new[]{"Keys","Lid","Phone","BookL","BookR","Paper","Shades"};
+        var head=spine.Find("Head");
+        Transform Accent(Transform parent,string name,Color tint){
+            var node=Node(parent,name);
+            node.gameObject.AddComponent<MeshFilter>().sharedMesh=AssetDatabase.LoadAssetAtPath<Mesh>(Folder+"Round.asset");
+            var velvet=new Material(Shader.Find("Pirog/Velvet")){color=tint};
+            velvet.SetFloat("_Kind",5);
+            node.gameObject.AddComponent<MeshRenderer>().sharedMaterial=velvet;
+            node.localScale=Vector3.zero;
+            return node;
+        }
+        var mouth=Accent(head,"Mouth",new Color(.24f,.055f,.09f));
+        var tongue=Accent(head,"Tongue",new Color(1,.42f,.47f));
+        var finger=Accent(spine,"Point",new Color(1,.879f,.675f));
+        var skins=new List<(SkinnedMeshRenderer skin,Mesh baked)>();
+        foreach(var skin in UnityEngine.Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsSortMode.None)){
+            bool filter=skin.transform.IsChildOf(green.transform);
+            skin.enabled=false;
+            var baked=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+            if(filter) {
+                var mesh=UnityEngine.Object.Instantiate(skin.sharedMesh);
+                var weights=mesh.boneWeights;
+                var bones=skin.bones;
+                var tri=mesh.triangles;
+                var keep=new List<int>();
+                for(int k=0;k<tri.Length;k+=3){
+                    if(!props.Contains(bones[weights[tri[k]].boneIndex0].name))continue;
+                    keep.Add(tri[k]);keep.Add(tri[k+1]);keep.Add(tri[k+2]);
+                }
+                if(keep.Count==0)continue;
+                mesh.triangles=keep.ToArray();
+                skin.sharedMesh=mesh;
+            }
+            skin.gameObject.AddComponent<MeshFilter>().sharedMesh=baked;
+            skin.gameObject.AddComponent<MeshRenderer>().sharedMaterial=skin.sharedMaterial;
+            skins.Add((skin,baked));
+        }
+        var cam=Camera.main;
+        cam.backgroundColor=Color.clear;
+        var rt=new RenderTexture(448,448,24,RenderTextureFormat.ARGB32){antiAliasing=4};
+        cam.targetTexture=rt;
+        var pic=new Texture2D(448,448,TextureFormat.RGBA32,false);
+        Directory.CreateDirectory("Frames");
+        foreach(string cmd in new[]{"Sniff","Typing","Call","Read","Shades","Beg"}){
+            var clip=source.GetClip(cmd);
+            bool type=cmd=="Typing",call=cmd=="Call";
+            int count=Mathf.RoundToInt(25*clip.length);
+            for(int i=0;i<count;i++){
+                float t=(float)i/count;
+                float a=2*Mathf.PI*t;
+                float f=Ease(0,.19f,t)*Ease(1,.8f,t);
+                float pick=Ease(.03f,.262f,t)*Ease(.98f,.775f,t);
+                player.clip.SampleAnimation(orange,t*player.clip.length);
+                clip.SampleAnimation(green,t*clip.length);
+                float wear=Ease(.139f,.361f,t)*Ease(.931f,.774f,t);
+                float adjust=Ease(.405f,.45f,t)*Ease(.537f,.48f,t);
+                float point=Ease(.16f,.355f,t)*Ease(.912f,.727f,t);
+                float tap=Mathf.Sin(3*a)*point;
+                float page=Mathf.Sin(Mathf.PI*Ease(.35f,.51f,t))+Mathf.Sin(Mathf.PI*Ease(.59f,.75f,t));
+                if(type){
+                    var yaw=Quaternion.Euler(0,27,0);
+                    var pivot=rig.Find("Keys").localPosition;
+                    foreach(var n in new[]{"Keys","Lid"}){
+                        var part=rig.Find(n);
+                        part.localPosition=pivot+yaw*(part.localPosition-pivot)+V(-.14f,.01f,.251f);
+                        part.localRotation=yaw*part.localRotation;
+                    }
+                    head.localRotation=Quaternion.Euler(-10-13*f,-12+f*(23+6*Mathf.Sin(a*2)),0);
+                    head.localPosition+=V(0,.031f*f*Mathf.Sin(a*7),.053f*f);
+                } else if(call){
+                    var phone=rig.Find("Phone");
+                    phone.localPosition+=V(-.075f,.30f*pick,-.12f);
+                    head.localRotation=Quaternion.Euler(-9+5*pick*Mathf.Sin(a*4),-12,-10*pick);
+                } else if(cmd=="Read"){
+                    foreach(string name in new[]{"BookL","BookR","Paper"})
+                        rig.Find(name).localPosition+=V(-.106f,.058f,.191f);
+                    head.localRotation=Quaternion.Euler(-10-f*(16+3*Mathf.Sin(5*a)),-12+f*(11+14*Mathf.Sin(3*a)),3*f*Mathf.Sin(2*a));
+                    head.localPosition+=V(.048f*f*Mathf.Sin(3*a),-.054f*f+.04f*page,.052f*f);
+                } else if(cmd=="Shades"){
+                    head.localRotation=Quaternion.Euler(-10+10*wear-7*adjust,-12-9*wear,7*wear);
+                    var glasses=rig.Find("Shades");
+                    glasses.position=head.TransformPoint(V(.18f*(1-wear),-.012f-.83f*(1-wear)+.043f*adjust,-.754f-.29f*(1-wear)));
+                    glasses.rotation=head.rotation*Quaternion.Euler(-16*(1-wear),0,18*(1-wear)+4*adjust);
+                } else if(cmd=="Beg"){
+                    head.localRotation=Quaternion.Euler(-10+12*f+2*tap,-12-5*f,-5*f);
+                    float gape=Ease(.13f,.31f,t)*Ease(.925f,.79f,t);
+                    mouth.localPosition=V(0,-.265f-.049f*gape,-.697f);
+                    mouth.localScale=V(.181f*gape,.143f*gape,.061f*gape);
+                    tongue.localPosition=V(0,-.316f-.067f*gape,-.748f);
+                    tongue.localScale=V(.11f*gape,.05f*gape,.017f*gape);
+                } else {
+                    head.localPosition+=V(.125f*Mathf.Sin(a)*f,f*(-.214f+.044f*Mathf.Sin(a*7)),-.159f*f);
+                    head.localRotation=Quaternion.Euler(-10-f*(7+4*Mathf.Sin(a*7)),-12+23*f*Mathf.Sin(a),0);
+                }
+                for(int j=0;j<2;j++){
+                    var foot=spine.Find("Foot "+j);
+                    var leg=spine.Find("Leg "+j);
+                    if(type){
+                        float reach=Ease(.02f,.144f,t)*Ease(.99f,.865f,t);
+                        float beat=Ease(.235f,.30f,t)*Ease(.815f,.74f,t);
+                        float keystroke=beat*(.5f+.5f*Mathf.Sin(11*a+(j==0?-1.52f:1.52f)));
+                        foot.localPosition+=V((-.103f+.024f*Mathf.Sin(a*4))*reach,.187f*reach+.124f*keystroke+.114f*(reach-beat),(-.426f+.069f*(2*j-1))*reach);
+                        leg.localPosition+=V(0,.097f*reach,-.158f*reach);
+                    } else if(call && j==1){
+                        foot.localPosition+=V(.57f*pick,.21f*f+.86f*pick,-.29f*pick);
+                        foot.localRotation=Quaternion.Euler(66*pick,0,25*pick);
+                        leg.localPosition+=V(.414f*pick,.26f*pick,-.32f*pick);
+                    } else if(cmd=="Read" || (j==1 && (cmd=="Beg" || cmd=="Shades"))){
+                        float lift=cmd=="Read"?f:cmd=="Beg"?point:
+                            Ease(.033f,.15f,t)*Ease(.62f,.48f,t)+Ease(.686f,.765f,t)*Ease(.99f,.891f,t);
+                        var target=cmd=="Read"?V((2*j-1)*.466f-.133f*page*j,.45f+.28f*page*j,-1.095f):
+                            cmd=="Beg"?V(.577f+.042f*tap,.963f+.049f*tap,-1.24f):
+                            V(.642f+.178f*wear,.424f+.952f*wear+.044f*adjust,-1.227f+.267f*wear);
+                        var shoulder=spine.Find("Haunch "+j);
+                        var bend=(shoulder.localPosition+target)*.5f+V((2*j-1)*.166f,-.174f,.039f);
+                        leg.localPosition=Vector3.Lerp(leg.localPosition,bend,lift);
+                        leg.localRotation=Quaternion.Slerp(leg.localRotation,Quaternion.FromToRotation(Vector3.down,target-bend),lift);
+                        foot.localPosition=Vector3.Lerp(foot.localPosition,target,lift);
+                        foot.localRotation=Quaternion.Euler(61*lift,0,-22*lift*(2*j-1));
+                        if(cmd=="Beg"){
+                            var end=spine.InverseTransformPoint(head.TransformPoint(V(.069f+.052f*tap,-.32f,-.788f)));
+                            var delta=end-foot.localPosition;
+                            finger.localPosition=foot.localPosition+delta*.51f;
+                            finger.localRotation=Quaternion.LookRotation(delta);
+                            finger.localScale=V(.068f,.068f,.52f*delta.magnitude)*Ease(.38f,.99f,point);
+                        }
+                    }
+                }
+                foreach(var pair in skins)pair.skin.BakeMesh(pair.baked);
+                cam.Render();RenderTexture.active=rt;
+                pic.ReadPixels(new Rect(0,0,448,448),0,0);pic.Apply();
+                File.WriteAllBytes("Frames/"+cmd+i.ToString("D3")+".png",pic.EncodeToPNG());
+            }
+            Debug.Log("PIROG orange "+cmd+" "+count);
+        }
+        RenderTexture.active=null;cam.targetTexture=null;rt.Release();
+        EditorSceneManager.OpenScene(Scene);
+    }
+}

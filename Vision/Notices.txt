@@ -1,0 +1,20 @@
+Pepepet • offline vision developer preview
+
+RF-DETR-Seg Nano by Roboflow, Apache 2.0
+https://huggingface.co/Roboflow/rf-detr-seg-nano/tree/472badbc863609789ce1f69311244c670bdfd2b9
+nano.onnx is a modified export with a fixed 312px grid, sigmoid scores and mask outputs.
+
+Depth Anything V2 Small, Apache 2.0
+https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/tree/5426e4f0f36572d16453bbda7a8389317b1bef99
+depth.onnx is a modified export for 392px square padded input and relative depth.
+
+TinyCLIP ViT-8M/16 Text-3M YFCC15M, MIT, Copyright (c) Microsoft Corporation
+https://huggingface.co/wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M/tree/a2a8c6eaa2549ad66eb7c31b85022bf58273a26c
+scene.onnx is a modified export with fixed text embeddings and visual encoder.
+
+Sample photograph by Shixart1985, reduced to 1440 pixels wide, CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+Bundled runtime includes ONNX Runtime 1.20.1, OpenCV 4.12.0, NumPy and Python.
+This is a local prototype. Review third-party notices for the specific runtime before redistribution.

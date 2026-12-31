@@ -1,0 +1,371 @@
+[
+  {
+    "name": "Idle",
+    "frames": 100,
+    "title": "Оглядываться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Walk",
+    "frames": 56,
+    "title": "Прогуляться",
+    "speed": 0.0046,
+    "fps": 60,
+    "entry": 30,
+    "exit": 24
+  },
+  {
+    "name": "Sit",
+    "frames": 75,
+    "title": "Сесть",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Wave",
+    "frames": 50,
+    "title": "Помахать лапой",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Sleep",
+    "frames": 125,
+    "title": "Спать",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Stretch",
+    "frames": 75,
+    "title": "Потянуться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Jump",
+    "frames": 30,
+    "title": "Прыгнуть",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Pet",
+    "frames": 50,
+    "title": "Погладить",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Held",
+    "frames": 40,
+    "title": "Повиснуть на весу",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Lift",
+    "frames": 12,
+    "title": "Поднять за шкирку",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Squirm",
+    "frames": 32,
+    "title": "Побарахтаться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Fall",
+    "frames": 14,
+    "title": "Падение",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Land",
+    "frames": 16,
+    "title": "Приземлиться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Run",
+    "frames": 32,
+    "title": "Пробежаться",
+    "speed": 0.0164,
+    "fps": 60,
+    "entry": 24,
+    "exit": 20
+  },
+  {
+    "name": "Sneak",
+    "frames": 80,
+    "title": "Подкрасться",
+    "speed": 0.00198,
+    "fps": 60,
+    "entry": 32,
+    "exit": 28
+  },
+  {
+    "name": "Pounce",
+    "frames": 42,
+    "title": "Охотничий прыжок",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Ball",
+    "frames": 84,
+    "title": "Поиграть с мячом",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Butterfly",
+    "frames": 92,
+    "title": "Поймать бабочку",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Mouse",
+    "frames": 74,
+    "title": "Игрушечная мышь",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "ChaseTail",
+    "frames": 70,
+    "title": "Погоняться за хвостом",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Roll",
+    "frames": 59,
+    "title": "Перекатиться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Beg",
+    "frames": 65,
+    "title": "Попросить угощение",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Knead",
+    "frames": 72,
+    "title": "Помять лапками",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Wash",
+    "frames": 80,
+    "title": "Умыться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Scratch",
+    "frames": 55,
+    "title": "Почесать ухо",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Shake",
+    "frames": 37,
+    "title": "Отряхнуться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Sneeze",
+    "frames": 40,
+    "title": "Чихнуть",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Startle",
+    "frames": 40,
+    "title": "Вздрогнуть",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Sniff",
+    "frames": 62,
+    "title": "Принюхаться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Dance",
+    "frames": 84,
+    "title": "Станцевать",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Typing",
+    "frames": 126,
+    "title": "Печатать на ноутбуке",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Call",
+    "frames": 116,
+    "title": "Позвонить по телефону",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Reach",
+    "frames": 24,
+    "title": "Зацепиться лапами",
+    "speed": 0,
+    "fps": 60,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Climb",
+    "frames": 32,
+    "title": "Карабкаться",
+    "speed": 0,
+    "fps": 60,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Mount",
+    "frames": 30,
+    "title": "Подтянуться",
+    "speed": 0,
+    "fps": 60,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "IdleListen",
+    "frames": 100,
+    "title": "Прислушаться",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "IdleDoze",
+    "frames": 100,
+    "title": "Задремать",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "IdleTail",
+    "frames": 100,
+    "title": "Обернуться за хвостом",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "IdlePaws",
+    "frames": 100,
+    "title": "Потоптаться лапкой",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Read",
+    "frames": 145,
+    "title": "Читать книгу",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  },
+  {
+    "name": "Shades",
+    "frames": 107,
+    "title": "Надеть солнцезащитные очки",
+    "speed": 0,
+    "fps": 25,
+    "entry": 10,
+    "exit": 10
+  }
+]
