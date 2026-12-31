@@ -1,0 +1,26 @@
+name: Windows desktop checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and exercise WinForms on a test window
+        run: ./Windows/host.ps1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Bundle the local vision helper and test Windows dependencies
+        run: ./Windows/helper.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-host
+          path: Build/WinHost/
+          retention-days: 3
+          if-no-files-found: error

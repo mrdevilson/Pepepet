@@ -3,7 +3,6 @@ import time
 START = time.perf_counter()
 import json
 from pathlib import Path
-import resource
 import sys
 import cv2 as cv
 import numpy as np
@@ -36,8 +35,8 @@ def softmax(scores):
 def surroundings(root,rgb,items):
     # Local proposals only. A scene-classification crop is not a segmentation mask
     # and must never become a collision surface or an exclusion in platforms().
-    names=json.loads((root/'scenes.json').read_text())
-    entries=json.loads((root/'objects.json').read_text())
+    names=json.loads((root/'scenes.json').read_text(encoding='utf-8'))
+    entries=json.loads((root/'objects.json').read_text(encoding='utf-8'))
     h,w=rgb.shape[:2]
     n=min(w,h)
     crop=rgb[(h-n)//2:(h+n)//2,(w-n)//2:(w+n)//2]
@@ -315,6 +314,24 @@ def platforms(items, gray, depth, size, bands=None):
             output.append(best)
     return [v for _,v in sorted(output,key=lambda pair:-pair[0])]
 
+def peak_memory_mib():
+    if sys.platform=='win32':
+        import ctypes as c
+        from ctypes import wintypes as w
+        class Counters(c.Structure):
+            _fields_=[('size',w.DWORD),('faults',w.DWORD),('peak',c.c_size_t),
+                      ('other',c.c_size_t*7)]
+        stats=Counters()
+        stats.size=c.sizeof(stats)
+        process=c.windll.kernel32.GetCurrentProcess
+        process.restype=w.HANDLE
+        query=c.windll.psapi.GetProcessMemoryInfo
+        query.argtypes=[w.HANDLE,c.POINTER(Counters),w.DWORD]
+        return round(stats.peak/1048576) if query(process(),c.byref(stats),stats.size) else 0
+    import resource
+    rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(rss/(1048576 if sys.platform=='darwin' else 1024))
+
 def analyze(root,image,size,folder):
     cv.setNumThreads(2)
     rgb=cv.cvtColor(image,cv.COLOR_BGR2RGB)
@@ -329,19 +346,27 @@ def analyze(root,image,size,folder):
     bands=[]
     spots=platforms(items,cv.cvtColor(image,cv.COLOR_BGR2GRAY),depth,size,bands)
     heat=cv.applyColorMap((depth*255).astype(np.uint8),cv.COLORMAP_MAGMA)
-    if not cv.imwrite(str(folder/'depth.png'),heat): raise OSError('depth')
-    rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    ok,encoded=cv.imencode('.png',heat)
+    if not ok:raise OSError('depth')
+    (folder/'depth.png').write_bytes(encoded.tobytes())
     proximity=np.rint(cv.resize(depth,(64,40),interpolation=cv.INTER_AREA)*255).astype(np.uint8).tolist()
     return dict(bands=bands,proximity=proximity,width=image.shape[1],height=image.shape[0],size=size,scene=inferred,rawScene=label,share=share,
                 objects=[v for v,_ in items]+guesses,spots=spots,ms=round((time.perf_counter()-START)*1000),
-                peak=round(rss/(1024**2 if sys.platform=='darwin' else 1024)))
+                peak=peak_memory_mib())
 
 if __name__=='__main__':
+    if sys.argv[1:]==['--self-test']:
+        assert 'CPUExecutionProvider' in ort.get_available_providers()
+        assert peak_memory_mib()>0
+        assert cv.imencode('.png',np.zeros((16,16,3),np.uint8))[0]
+        print('Vision runtime OK')
+        sys.exit(0)
     model_dir,source,out,size=sys.argv[1:]
-    image=cv.imread(source)
+    image=cv.imdecode(np.frombuffer(Path(source).read_bytes(),np.uint8),cv.IMREAD_COLOR)
     if image is None:raise ValueError('Image unreadable')
     out=Path(out)
     out.mkdir(exist_ok=True,parents=True)
     result=analyze(Path(model_dir),image,max(24,int(size)),out)
-    (out/'world.json').write_text(json.dumps(result,ensure_ascii=False))
+    (out/'world.json').write_text(json.dumps(result,ensure_ascii=False),encoding='utf-8')
+    if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
     print(result['scene'],result['share'],result['ms'],result['peak'],result['spots'])
