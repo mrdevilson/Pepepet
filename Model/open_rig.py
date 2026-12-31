@@ -34,7 +34,7 @@ for ob in scene.objects:
     if ob.type=='ARMATURE':
         rig=ob
         print('rig',ob.name,len(ob.data.bones),[(t.name,len(t.strips)) for t in ob.animation_data.nla_tracks])
-        assert len(ob.data.bones)==92
+        assert len(ob.data.bones)==110
 print('Actions',[(a.name,tuple(a.frame_range)) for a in bpy.data.actions])
 # One named strip per action, laid end-to-end for convenient scrubbing.
 anim=rig.animation_data
@@ -62,6 +62,6 @@ bpy.ops.wm.save_as_mainfile(filepath=str(root/'Model/PepeCat-Animated.blend'))
 scene.cycles.samples=5
 scene.render.resolution_percentage=55
 for name in ('Idle','Walk','Stretch','Wave','Held','Run','Butterfly','Typing','Call','Climb','IdleTail','IdleListen','Read','Shades','Beg'):
-    scene.frame_set(scene.timeline_markers[name].frame+int(bpy.data.actions[name].frame_range[1]*.52))
+    scene.frame_set(scene.timeline_markers[name].frame+int(bpy.data.actions[name].frame_range[1]*(.38 if name=="Read" else .52)))
     scene.render.filepath=str(root/('Build/rig'+name+'.png'))
     bpy.ops.render.render(write_still=True)

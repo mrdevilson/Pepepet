@@ -24,3 +24,7 @@ ffmpeg -loglevel error -y -framerate 25 -f image2pipe -vcodec png -i <(poses Fra
  [leftcat][rightcat]hstack=shortest=1,setsar=1[windows];
  [studio][windows]concat=n=2:v=1:a=0,format=yuv420p" \
  -an -c:v libx264 -crf 16 -movflags +faststart Model/Pepepet.mp4
+# The two opening actions loop at the native frame rate in the README.
+ffmpeg -v error -y -t 8.4 -i Model/Pepepet.mp4 -filter_complex \
+ "fps=25,scale=592:-2:flags=lanczos,split[full][colors];[colors]palettegen=reserve_transparent=1[palette];[full][palette]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" \
+ -loop 0 Docs/Reading.gif

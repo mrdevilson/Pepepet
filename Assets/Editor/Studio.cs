@@ -136,6 +136,7 @@ public partial class Kitten
             for(int f=blend?-10:0;f<count;f++){
                 float t=all?(float)Mathf.Max(f,0)/count:i==3?.34f:.5f;
                 clip.SampleAnimation(cat.gameObject,t*clip.length);
+                if(clip.name=="Read")CheckBinding(cat.transform.Find("Root"),f);
                 if(held && !pepe)Lift(cat.transform,t);
                 cat.transform.rotation=Quaternion.Euler(0,!all && f>0 ? 90*f : Pirog.Moving(clip.name)?(pepe?23:56):0,0);
                 if(f<0){

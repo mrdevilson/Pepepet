@@ -1,6 +1,7 @@
 """Pose library in right-handed glTF coordinates. Durations are 25 Hz intervals."""
 from math import pi,sin,cos,tanh
 import numpy as np
+import book
 
 # The same order and timings are used for the Unity and desktop catalogs.
 catalog = [
@@ -19,7 +20,7 @@ catalog = [
  ('Reach',24,'Зацепиться лапами'),('Climb',32,'Карабкаться'),('Mount',30,'Подтянуться'),
  ('IdleListen',100,'Прислушаться'),('IdleDoze',100,'Задремать'),
  ('IdleTail',100,'Обернуться за хвостом'),('IdlePaws',100,'Потоптаться лапкой'),('Read',145,'Читать книгу'),('Shades',107,'Надеть солнцезащитные очки')]
-props=('BallToy','WingL','WingR','Bug','ToyMouse','Keys','Lid','Phone','BookL','BookR','Paper','Shades','Point')
+props=('BallToy','WingL','WingR','Bug','ToyMouse','Keys','Lid','Phone','Shades','Point')+book.BONES
 
 def toys(patch):
     # Mesh props rotate on their own pivots. They retract inside the torso outside a game.
@@ -181,11 +182,14 @@ def perform(name,t,local,indices,tr,rot,sc):
         paw('R',.161*f,.536*f+.425*swipe,.282*f,-62*f,-13*swipe,f)
         close(f);ears(11*swipe)
     elif name=='Scratch':
-        beat=f*sin(7*a)
-        add('Head',(.084*f,.027*f,-.14*f),(0,18*f,-22*f+3*beat))
-        add('Hip',(0,.077*f,.033*f))
-        add('HockR',(.394*f,.74*f+.131*beat,.424*f),(-57*f,0,31*f))
-        add('EarR',e=(0,0,-31*f+8*beat));close(f)
+        rub=window(.18,.226,.406,.471)+window(.492,.54,.732,.815)
+        beat=rub*sin(7*a)
+        lift=window(.034,.197,.804,.988)
+        add('Head',(-.018*f,.006*f,-.134*f),(3*f,14*f,-24*f+3*beat))
+        add('Hip',(.044*lift,.121*lift,.027*lift))
+        add('HockR',(.553*lift,.777*lift+.084*beat,.345*lift),(-59*lift,0,23*lift))
+        add('EarR',e=(0,0,-33*f+9*rub*sin(7*a-.59)))
+        close(f);wag(a,5*f)
     elif name=='Shake':
         add('Head',(.08*f*sin(5*a),.096*f,0),(0,33*f*sin(5*a),14*f*cos(5*a)))
         add('Chest',(.067*f*sin(5*a-.8),.104*f,0),(0,0,9*f*sin(5*a-.8)))
@@ -239,25 +243,20 @@ def perform(name,t,local,indices,tr,rot,sc):
         paw('L',-.098*talk,.176*talk*(1+sin(a*3)),.02*talk,-18*talk)
         wag(a,5*f);close(max(peak(.374,.43,.47),peak(.696,.719,.745)))
     elif name=='Read':
-        size=max(.0001,window(.025,.139,.865,.995))
-        opened=window(.11,.24,.753,.9)
-        flip=window(.34,.352,.50,.52)+window(.59,.607,.731,.75)
-        turn=ease(.35,.51)+ease(.59,.75)
-        reading=window(.194,.31,.76,.9)
-        for s,k in [(-1,'BookL'),(1,'BookR')]:
-            setp(k,(.09,.491,1.463),(-16,s*(81-54*opened)+13,0),(size,)*3)
-        page=(turn%1)
-        setp('Paper',(.09,.49+.145*sin(pi*page),1.428),(-17,42+121*page,0),(max(.0001,flip),)*3)
-        add('Chest',(0,.201*f,-.04*f))
-        add('Head',(.022*sin(5*a)*reading,.238*f+.027*cos(a*4)*reading,-.123*f),
-             (13*f+2*sin(5*a)*reading,3*f+11*sin(3*a)*reading,3*sin(2*a)*reading))
+        reading=window(.154,.243,.814,.923)
+        glance=reading*sin(6*pi*t)
+        add('Chest',(0,.206*f,-.04*f))
+        add('Head',(.031*glance,.36*f+.024*cos(a*4)*reading,-.199*f),
+             (13*f+1.8*sin(5*a)*reading,9*f+7*glance,2.4*sin(2*a)*reading))
         for s,k in [(-1,'L'),(1,'R')]:
-            lift=sin(pi*page) if s==1 else 0
-            paw(k,-s*.026*f-.18*lift,.242*f+.288*lift,.072*f+.104*lift,-36*f-16*lift,-13*s*f)
-        close(max(peak(.266,.293,.33),peak(.72,.755,.796)))
+            target,lift=book.paw_target(t,s)
+            reach=window(.026,.149,.856,.991)
+            delta=(target-local[indices['Paw'+k]])*reach
+            paw(k,*delta,-27*reach-18*lift,-12*s*reach)
+        close(max(peak(.232,.261,.294),peak(.725,.76,.799)))
     elif name=='Shades':
         wear=window(.139,.361,.774,.931)
-        gesture=window(.033,.15,.48,.62)+window(.686,.765,.891,.99)
+        gesture=window(.033,.15,.48,.637)+window(.645,.766,.891,.99)
         adjust=window(.405,.45,.48,.537)
         add('Chest',(0,.089*f,0))
         add('Head',(0,.065*f,-.07*f),(-10*wear+9*adjust,13*wear,-7*wear))
@@ -266,9 +265,9 @@ def perform(name,t,local,indices,tr,rot,sc):
     elif name=='Beg':
         asking=window(.04,.26,.8,.99)
         point=window(.16,.355,.727,.912)
-        tap=sin(6*pi*t)*point
+        tap=window(.355,.41,.43,.506)+window(.585,.645,.67,.746)
         add('Chest',(0,.24*asking,-.057*asking),(-7*asking,0,0))
-        add('Head',(-.027*asking,.178*asking,-.14*asking),(-9*asking+2*tap,20*asking,-4*asking))
-        paw('R',.522*point+.044*tap,.23*asking+.4*point+.049*tap,.213*point,-34*point,-31*point)
+        add('Head',(-.027*asking,.194*asking,-.14*asking),(-9*asking+2*tap,20*asking,-4*asking))
+        paw('R',.571*point-.041*tap,.193*asking+.331*point+.043*tap,.137*point-.028*tap,-34*point,-31*point)
         paw('L',-.042*asking,.09*asking*(1+.63*sin(4*a)),0,-11*asking)
         ears(8*asking);wag(2*a,6*asking)

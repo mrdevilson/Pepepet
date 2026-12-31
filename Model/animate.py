@@ -3,7 +3,7 @@ from pathlib import Path
 from math import sin,cos,pi
 import struct,json,io
 import anatomy as rig
-import gestures
+import gestures, book
 import climb, idle as vignettes
 from moves import catalog,props,toys,perform
 import numpy as np
@@ -80,7 +80,8 @@ def skin(name,p):
     w=np.zeros((len(p),len(joints)))
     def put(bone,value):w[:,names[bone]]=value
     side='L' if x.mean()<0 else 'R'
-    if name in props or name.startswith('Shut') or name.startswith('Pads'):put(name,1)
+    if name in book.LEAVES:book.bind(name,x,put)
+    elif name in props or name.startswith('Shut') or name.startswith('Pads'):put(name,1)
     elif 'Hooked tail' in name:
         t=np.clip((y-.32)*3.51,0,4)
         for i in range(5):put('Tail'+str(i),np.maximum(0,1-abs(i-t)))
@@ -95,7 +96,9 @@ def skin(name,p):
         hip=ease(.37,-.41,z)
         put('Hip',hip);put('Chest',1-hip)
     elif name.startswith('Pinna'):put('Ear'+name[-1],1)
-    elif any(k in name for k in ('Double lip','Lip border','Mouth seam','Smile corner')):put('LipOpen',1)
+    elif 'Cheeks and brow' in name:
+        chin=.48*ease(.617,.407,y)*ease(.67,1.03,z)*ease(.63,.2,abs(x))
+        put('LowerLip',chin);put('Head',1-chin)
     elif name in names:put(name,1)
     elif 'pupil' in name or 'Glint' in name:rig.eye_skin(x,y,side,put)
     elif any(term in name for term in ('pupil','Glint','lid','Lid','Sclera','Eye socket','Eye corner','Tear duct','Upper fold')):
@@ -145,8 +148,13 @@ def tufts(name,p,normals,faces):
     return pos,normalize(np.repeat(n,3,axis=0)+rng.normal(0,.085,pos.shape)),np.arange(len(pos)).reshape(-1,3)
 
 parts={}
-def add(mat,name,p,n,faces):
-    bone,weight=skin(name,p)
+def add(mat,name,p,n,faces,lips=None):
+    if name in book.LEAVES:p,n,faces=book.leaf_mesh(p,n,faces)
+    if lips is None:
+        bone,weight=skin(name,p)
+    else:
+        bone=np.tile([names['UpperLip'],names['LowerLip'],names['Head'],0],(len(p),1))
+        weight=np.column_stack((lips,1-lips.sum(axis=1),np.zeros(len(p))))
     uv=coat_uv(name,p) if mat in (9,10) else np.zeros((len(p),2))
     if mat==14:
         # Concha rings run from the lip inward. Shade gradually into the recess.
@@ -156,7 +164,7 @@ def add(mat,name,p,n,faces):
 for node in g['nodes']:
     if 'mesh' not in node:continue
     name=node['name']
-    if any(k in name for k in ('Pinna','Inner velvet','hind leg','Toe fold','Torso')):continue
+    if any(k in name for k in ('Pinna','Inner velvet','hind leg','Toe fold','Torso','Double lip','Lip border','Smile corner','Mouth seam')):continue
     prim=g['meshes'][node['mesh']]['primitives'][0]
     p,n=(array(prim['attributes'][k]) for k in ('POSITION','NORMAL'))
     f=array(prim['indices']).astype('i4').reshape(-1,3)
@@ -198,7 +206,7 @@ for sign,k in [(-1,'L'),(1,'R')]:
         q=n*np.array([r,.027,.86*r])+[sign*(.428+dx),.014,forward]
         patch('Pads'+k,7,q,n)
 toys(patch)
-gestures.inside(patch)
+gestures.mouth(add,surface)
 climb.claws(patch,rest,names)
 
 def pose(action,t,raw=False):
@@ -263,6 +271,7 @@ def pose(action,t,raw=False):
 def solve_pose(action,t,tr,eul,sc):
     quats=Rotation.from_euler('xyz',eul,degrees=True).as_quat()
     rig.solve(action,t,local,names,tr,eul,sc,quats)
+    if action=="Read":book.pose(t,names,tr,quats,sc)
     gestures.finish(action,t,names,tr,quats,sc)
     return tr,quats,sc
 
@@ -288,7 +297,9 @@ for i,name in enumerate(joints):
     entry.update(translation=first[:3].tolist(),rotation=first[3:7].tolist(),scale=first[7:].tolist())
     if children:entry['children']=children
     nodes.append(entry)
-doc=dict(asset={'version':'2.0','generator':'Pirog coat and pose tools'},extensionsUsed=g['extensionsUsed'],
+doc=dict(asset={'version':'2.0','generator':'Pepepet',
+                'copyright':'Original Pepepet models and animations (c) 2026 mrdevilson. CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/ . Third-party rights excluded.',
+                'extras':{'source':'https://github.com/mrdevilson/Pepepet'}},extensionsUsed=g['extensionsUsed'],
          nodes=nodes,scene=0,scenes=[{'nodes':[0,len(joints)]}],materials=materials,
          meshes=[{'name':'Pepe Cat','primitives':[]}],accessors=[],bufferViews=[],animations=[])
 nodes.append({'name':'PepeCat','mesh':0,'skin':0})

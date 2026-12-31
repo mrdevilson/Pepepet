@@ -120,6 +120,24 @@ public partial class Kitten
         Capture(!proof,true);
 
     }
+    // Validate the real sampled Unity transforms after handedness conversion
+    // and any per-cat positioning. Positive local Z is inside the open book.
+    static void CheckBinding(Transform rig,int frame){
+        var spine=rig.Find("BookSpine");
+        if(spine.localScale.x<.02f)return;
+        var left=rig.Find("BookL");
+        var right=rig.Find("BookR");
+        foreach(var leaf in new[]{"PageA","PageB"}){
+            if((rig.Find(leaf+"0").position-spine.position).sqrMagnitude>1e-8f)
+                throw new InvalidDataException("Detached page at frame "+frame);
+            for(int k=2;k<=8;k++){
+                var p=rig.Find(leaf+k).TransformPoint(V(.594f*k/8,0,0));
+                if(left.InverseTransformPoint(p).z<=0 || right.InverseTransformPoint(p).z<=0)
+                    throw new InvalidDataException(leaf+" outside the book at frame "+frame);
+            }
+        }
+    }
+
     static void PepeHeld(){
         EditorSceneManager.OpenScene(Scene);
         UnityEngine.Object.DestroyImmediate(UnityEngine.Object.FindFirstObjectByType<Pirog>().gameObject);

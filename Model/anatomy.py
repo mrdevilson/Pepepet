@@ -410,6 +410,9 @@ def solve(name,t,local,ids,tr,rot,scale,quats):
                         hang=max(0,min(1,(tr[ids['Chest'],1]-.43)/.78))
                         target[2]-=.082*hang
                         target[1]+=.057*hang
+                    if name=='Read':
+                        target[2]=min(tr[ids[end],2],1.659)
+                        anchor[2]+=.42*max(0,target[2]-.996)
                     if name=='Stretch':
                         anchor[2]+=max(0,target[2]-.996)*.57
                     if name in ('Wave','Wash','Butterfly','Beg','Dance'):
@@ -432,7 +435,7 @@ def solve(name,t,local,ids,tr,rot,scale,quats):
             radius=sqrt(max(0,a*a-along*along))
             if front:
                 pole=np.array([s*.29,-max(0.,axis[2]),min(-.28,axis[1])])
-                if name in ('Wave','Wash','Butterfly','Dance','Beg'):
+                if name in ('Wave','Wash','Butterfly','Dance','Beg','Read'):
                     pole[0]+=s*1.3*smooth(.35,.73,target[1])
             else:
                 # Keep the knee lateral when the back foot lifts to scratch.

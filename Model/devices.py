@@ -45,23 +45,8 @@ def build(patch,oval):
         oval('Phone',6,(x-.007,.232,.073),(.008,.008,.003))
     oval('Phone',6,(0,0,.06),(.043,.043,.006))
     rounded('Phone',12,(.16,.083,.005),(.009,.061,.026),.006)
-    # Each cover rotates about the spine. A separate leaf crosses between them.
-    for side,name in [(-1,'BookL'),(1,'BookR')]:
-        rounded(name,17,(side*.317,0,0),(.323,.41,.032),.024)
-        rounded(name,18,(side*.325,0,-.063),(.298,.39,.036),.019)
-        rounded(name,12,(side*.065,0,.036),(.009,.384,.005),.004)
-        for h in (-.33,.33):
-            rounded(name,12,(side*.337,h,.034),(.257,.008,.006),.004)
-        for h in range(6):
-            rounded(name,15,(side*.325,.25-h*.086,-.106),(.235-.019*(h%3),.011,.005),.003)
-    rounded('BookR',12,(.334,.04,.043),(.017,.159,.006),.004)
-    for sign in (1,-1):
-        for h in (-.05,.06,.17):
-            oval('BookR',12,(.334+sign*.059,h,.05),(.058,.027,.008))
-    rounded('BookL',8,(-.31,-.393,-.035),(.04,.128,.01),.007)
-    rounded('Paper',18,(.318,0,0),(.31,.392,.009),.006)
-    for i in range(6):
-        rounded('Paper',15,(.32,.26-i*.083,-.01),(.213+.025*(i%2),.008,.003),.002)
+    import book
+    book.build(rounded,oval)
     # Curved wraparound frames, smoked lenses and a pair of cool reflections.
     def lens(m,pos,half,radius,angle=0):
         def curved(name,mat,p,n):
