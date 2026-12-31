@@ -67,6 +67,8 @@ joint('Tail0',(0,.3,-.92),'Hip')
 for i,point in enumerate([(-.06,.5,-1.26),(.03,.81,-1.28),(.095,1.14,-1.18),(-.04,1.37,-1.1)]):
     joint('Tail'+str(i+1),point,'Tail'+str(i))
 for prop in props:joint(prop,(0,0,0))
+for name,offset in [('Point',gestures.KNUCKLE),('Curl',gestures.FOLD)]:
+    joint(name,np.array(rest[names['PawR']])+offset,'PawR')
 rest=np.array(rest)
 local=rest.copy()
 for i,parent in enumerate(parents):
@@ -99,6 +101,10 @@ def skin(name,p):
     elif 'Cheeks and brow' in name:
         chin=.48*ease(.617,.407,y)*ease(.67,1.03,z)*ease(.63,.2,abs(x))
         put('LowerLip',chin);put('Head',1-chin)
+    elif name=='PawR':
+        toe=ease(.032,.164,z-.996)
+        index=ease(-.031,-.124,x-.43)
+        put('Point',toe*index);put('Curl',toe*(1-index));put('PawR',1-toe)
     elif name in names:put(name,1)
     elif 'pupil' in name or 'Glint' in name:rig.eye_skin(x,y,side,put)
     elif any(term in name for term in ('pupil','Glint','lid','Lid','Sclera','Eye socket','Eye corner','Tear duct','Upper fold')):

@@ -104,14 +104,31 @@ def check_smile():
             y=p[:,1]+weights[:,0]*a[1]+weights[:,1]*b[1]
             assert np.all(y<=center+.0096+expected*a[1])
             assert np.all(y>=center-.0096+expected*b[1])
-    scale=tracks['Point','scale']
-    active=scale[:,0]>.99
-    finger=Rotation.from_quat(tracks['Point','rotation']).apply(scale*[0,0,.362])+tracks['Point','translation']
+    # The pointing toe must be skinned into the paw. Test its actual tip
+    # in the exported mesh, including intermediate motion of the wrist.
+    import gestures
+    for bone in ('Point','Curl'):
+        assert joints.index(bone) in model['nodes'][joints.index('PawR')]['children']
+        assert np.allclose(tracks[bone,'scale'],1)
+    v,j,w=vertices(9,('Point',))
+    influence=(w*(j==joints.index('Point'))).sum(axis=1)
+    assert np.any((influence>0) & (influence<1))
+    rest=v[influence>.999]-np.array([.43,.16,.996])
+    tip=rest[np.linalg.norm(rest-gestures.FINGERTIP,axis=1).argmin()]
+    assert np.linalg.norm(tip-gestures.FINGERTIP)<.017
+    def apply(j,p):
+        return Rotation.from_quat(tracks[j,'rotation']).apply(p)+tracks[j,'translation']
+    toe=apply('Point',tip-gestures.KNUCKLE)
+    length=np.linalg.norm(toe-tracks['Point','translation'],axis=1)
+    assert np.ptp(length)<1e-6
+    finger=apply('PawR',toe)
+    assert np.max(np.linalg.norm(np.diff(finger,axis=0),axis=1))<.18
     local=Rotation.from_quat(tracks['Head','rotation']).inv().apply(finger-tracks['Head','translation'])
-    assert abs(local[active,0]).max()<.18
-    assert local[active,1].min()>-.53 and local[active,1].max()<-.31
-    assert np.count_nonzero(np.diff((local[active,2]<.89).astype(int))==1)==2
-    print('Smile lining and tongue stay between the lip curves. Two fingertip taps.')
+    active=local[22:46]
+    assert abs(active[:,0]).max()<.18
+    assert active[:,1].min()>-.44 and active[:,1].max()<-.31
+    assert np.count_nonzero(np.diff((active[:,2]<.91).astype(int))==1)==2
+    print('Lip contour, skinned toes, fixed fingertip length and both taps OK.')
 
 if __name__=='__main__':
     check_book()

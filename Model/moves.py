@@ -1,7 +1,7 @@
 """Pose library in right-handed glTF coordinates. Durations are 25 Hz intervals."""
 from math import pi,sin,cos,tanh
 import numpy as np
-import book
+import book, gestures
 
 # The same order and timings are used for the Unity and desktop catalogs.
 catalog = [
@@ -20,7 +20,7 @@ catalog = [
  ('Reach',24,'Зацепиться лапами'),('Climb',32,'Карабкаться'),('Mount',30,'Подтянуться'),
  ('IdleListen',100,'Прислушаться'),('IdleDoze',100,'Задремать'),
  ('IdleTail',100,'Обернуться за хвостом'),('IdlePaws',100,'Потоптаться лапкой'),('Read',145,'Читать книгу'),('Shades',107,'Надеть солнцезащитные очки')]
-props=('BallToy','WingL','WingR','Bug','ToyMouse','Keys','Lid','Phone','Shades','Point')+book.BONES
+props=('BallToy','WingL','WingR','Bug','ToyMouse','Keys','Lid','Phone','Shades')+book.BONES
 
 def toys(patch):
     # Mesh props rotate on their own pivots. They retract inside the torso outside a game.
@@ -264,10 +264,9 @@ def perform(name,t,local,indices,tr,rot,sc):
         wag(1.5*a,4*f)
     elif name=='Beg':
         asking=window(.04,.26,.8,.99)
-        point=window(.16,.355,.727,.912)
         tap=window(.355,.41,.43,.506)+window(.585,.645,.67,.746)
         add('Chest',(0,.24*asking,-.057*asking),(-7*asking,0,0))
         add('Head',(-.027*asking,.194*asking,-.14*asking),(-9*asking+2*tap,20*asking,-4*asking))
-        paw('R',.571*point-.041*tap,.193*asking+.331*point+.043*tap,.137*point-.028*tap,-34*point,-31*point)
+        gestures.point_paw(t,local,indices,tr,rot,paw,window)
         paw('L',-.042*asking,.09*asking*(1+.63*sin(4*a)),0,-11*asking)
         ears(8*asking);wag(2*a,6*asking)

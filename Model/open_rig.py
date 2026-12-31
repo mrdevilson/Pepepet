@@ -34,7 +34,7 @@ for ob in scene.objects:
     if ob.type=='ARMATURE':
         rig=ob
         print('rig',ob.name,len(ob.data.bones),[(t.name,len(t.strips)) for t in ob.animation_data.nla_tracks])
-        assert len(ob.data.bones)==110
+        assert len(ob.data.bones)==111
 print('Actions',[(a.name,tuple(a.frame_range)) for a in bpy.data.actions])
 # One named strip per action, laid end-to-end for convenient scrubbing.
 anim=rig.animation_data

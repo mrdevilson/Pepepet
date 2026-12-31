@@ -1772,15 +1772,31 @@ Mesh:
   - e00: 1
     e01: 0
     e02: 0
-    e03: 0
+    e03: -0.30900002
     e10: 0
     e11: 1
     e12: 0
-    e13: 0
+    e13: -0.138
     e20: 0
     e21: 0
     e22: 1
-    e23: 0
+    e23: 1.04
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  - e00: 1
+    e01: 0
+    e02: 0
+    e03: -0.5
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: -0.138
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 1.054
     e30: 0
     e31: 0
     e32: 0
@@ -1964,6 +1980,8 @@ Mesh:
     m_Max: {x: -Infinity, y: -Infinity, z: -Infinity}
   - m_Min: {x: -0.699, y: -0.184, z: -0.08051069}
     m_Max: {x: 0.699, y: 0.184, z: 0.10864155}
+  - m_Min: {x: Infinity, y: Infinity, z: Infinity}
+    m_Max: {x: -Infinity, y: -Infinity, z: -Infinity}
   - m_Min: {x: Infinity, y: Infinity, z: Infinity}
     m_Max: {x: -Infinity, y: -Infinity, z: -Infinity}
   - m_Min: {x: Infinity, y: Infinity, z: Infinity}

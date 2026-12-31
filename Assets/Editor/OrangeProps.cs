@@ -57,6 +57,50 @@ public partial class Kitten
         }
     }
 
+    // Bend the existing three toes in the paw's rest space. The inner toe
+    // rolls outward around its knuckle and the two others curl under it.
+    // All toe tips and beans keep their volume. The wrist supplies the reach.
+    static Vector3 PointToe(Vector3 p,float spread) {
+        float toes=Ease(.035f,.148f,-p.z)*Ease(.14f,.045f,p.y);
+        float inner=Ease(-.017f,-.086f,p.x);
+        var pivot=V(-.078f,-.018f,-.064f);
+        var turn=Quaternion.Euler(8*spread,36*spread,-5*spread);
+        var arc=Quaternion.AngleAxis(54*spread,V(.62f,.72f,0));
+        var link=V(.046f,-.104f,-.021f);
+        var open=pivot+turn*(p-pivot)+(arc*link-link);
+        var fold=V(.045f,-.023f,-.06f);
+        var curled=fold+Quaternion.Euler(-24*spread,0,5*spread)*(p-fold)+V(.014f,0,.03f)*spread;
+        return Vector3.Lerp(p,Vector3.Lerp(curled,open,inner),toes);
+    }
+
+    static void GesturePaw(Mesh baked,Transform foot,float spread){
+        if(spread<=0){
+            for(int k=-1;k<=1;k++){
+                var bean=foot.Find("Bean "+k);
+                bean.localPosition=V(.095f*k,-.119f,-.129f+.024f*Mathf.Abs(k));
+                bean.localRotation=Quaternion.identity;
+            }
+            return;
+        }
+        var vertices=baked.vertices;
+        var rest=new List<Vector4>();
+        baked.GetUVs(0,rest);
+        var origin=V(.267f,.129f,-.468f);
+        for(int i=0;i<vertices.Length;i++){
+            var p=(Vector3)rest[i]-origin;
+            if(p.x<-.20f || p.x>.20f || p.y>.14f || p.z>-.035f)continue;
+            vertices[i]+=foot.localRotation*(PointToe(p,spread)-p);
+        }
+        baked.vertices=vertices;
+        baked.RecalculateNormals();
+        baked.RecalculateBounds();
+        for(int k=-1;k<=1;k++){
+            var bean=foot.Find("Bean "+k);
+            bean.localPosition=PointToe(V(.095f*k,-.119f,-.129f+.024f*Mathf.Abs(k)),spread);
+            bean.localRotation=k==-1?Quaternion.Euler(8*spread,36*spread,-5*spread):Quaternion.Euler(-24*spread,0,5*spread);
+        }
+    }
+
     [MenuItem("Pepepet/Render Pirog desk reactions")]
     public static void DesktopReactions(){
         if(!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
@@ -70,17 +114,7 @@ public partial class Kitten
         var binding=rig.Cast<Transform>().Where(b=>b.name.StartsWith("Book") || b.name.StartsWith("Page")).ToArray();
         var props=new HashSet<string>(binding.Select(b=>b.name)){"Keys","Lid","Phone","Shades"};
         var head=spine.Find("Head");
-        Transform Accent(Transform parent,string name,Color tint){
-            var node=Node(parent,name);
-            node.gameObject.AddComponent<MeshFilter>().sharedMesh=AssetDatabase.LoadAssetAtPath<Mesh>(Folder+"Round.asset");
-            var velvet=new Material(Shader.Find("Pirog/Velvet")){color=tint};
-            velvet.SetFloat("_Kind",5);
-            node.gameObject.AddComponent<MeshRenderer>().sharedMaterial=velvet;
-            node.localScale=Vector3.zero;
-            return node;
-        }
         var mouth=new GingerSmile(head);
-        var finger=Accent(spine,"Point",new Color(1,.879f,.675f));
         var skins=new List<(SkinnedMeshRenderer skin,Mesh baked)>();
         foreach(var skin in UnityEngine.Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsSortMode.None)){
             bool filter=skin.transform.IsChildOf(green.transform);
@@ -111,6 +145,7 @@ public partial class Kitten
         var pic=new Texture2D(448,448,TextureFormat.RGBA32,false);
         Directory.CreateDirectory("Frames");
         foreach(string cmd in new[]{"Sniff","Typing","Call","Read","Shades","Beg"}){
+            if(Environment.GetCommandLineArgs().Contains("-beg-only") && cmd!="Beg")continue;
             var clip=source.GetClip(cmd);
             bool type=cmd=="Typing",call=cmd=="Call";
             int count=Mathf.RoundToInt(25*clip.length);
@@ -123,7 +158,8 @@ public partial class Kitten
                 clip.SampleAnimation(green,t*clip.length);
                 float wear=Ease(.139f,.361f,t)*Ease(.931f,.774f,t);
                 float adjust=Ease(.405f,.45f,t)*Ease(.537f,.48f,t);
-                float point=Ease(.16f,.355f,t)*Ease(.912f,.727f,t);
+                float point=Ease(.086f,.329f,t)*Ease(.953f,.73f,t);
+                float spread=Ease(.18f,.337f,t)*Ease(.856f,.705f,t);
                 float tap=Ease(.355f,.41f,t)*Ease(.506f,.43f,t)+Ease(.585f,.645f,t)*Ease(.746f,.67f,t);
                 float page=Ease(.226f,.296f,t)*Ease(.443f,.339f,t)+Ease(.497f,.567f,t)*Ease(.72f,.61f,t);
                 float sweep=Ease(.273f,.319f,t)*Ease(.399f,.342f,t)+Ease(.544f,.59f,t)*Ease(.67f,.613f,t);
@@ -183,8 +219,11 @@ public partial class Kitten
                             Ease(.033f,.15f,t)*Ease(.637f,.48f,t)+Ease(.645f,.766f,t)*Ease(.99f,.891f,t);
                         var board=rig.Find(j==0?"BookL":"BookR");
                         var grip=V((2*j-1)*(.63f+(.096f*page-.188f*sweep)*j),-.128f+.54f*page*j,-.174f+.17f*sweep*j);
+                        var wrist=Quaternion.Euler(69-5*tap,10+3*tap,3-6*tap);
+                        var tip=PointToe(V(-.095f,-.028f,-.217f),1);
+                        var lips=spine.InverseTransformPoint(head.TransformPoint(V(.084f-.066f*tap,-.333f+.026f*tap,-.92f+.108f*tap)));
                         var target=cmd=="Read"?spine.InverseTransformPoint(board.TransformPoint(grip)):
-                            cmd=="Beg"?V(.614f-.041f*tap,.918f+.046f*tap,-1.227f):
+                            cmd=="Beg"?lips-wrist*tip+V(.21f,-.075f,-.18f)*(1-lift):
                             V(.642f+.178f*wear,.424f+.952f*wear+.044f*adjust,-1.227f+.267f*wear);
                         var shoulder=spine.Find("Haunch "+j);
                         var bend=(shoulder.localPosition+target)*.5f+V((2*j-1)*.166f,-.174f,.039f);
@@ -193,16 +232,15 @@ public partial class Kitten
                         foot.localPosition=Vector3.Lerp(foot.localPosition,target,lift);
                         foot.localRotation=Quaternion.Euler(61*lift,0,-22*lift*(2*j-1));
                         if(cmd=="Beg"){
-                            var end=spine.InverseTransformPoint(head.TransformPoint(V(.043f-.037f*tap,-.301f,-.846f+.053f*tap)));
-                            var delta=end-foot.localPosition;
-                            float extension=Ease(.38f,.99f,point);
-                            finger.localPosition=foot.localPosition+delta*(.51f*extension);
-                            finger.localRotation=Quaternion.LookRotation(delta);
-                            finger.localScale=V(.062f,.062f,.52f*delta.magnitude)*extension;
+                            foot.localRotation=Quaternion.Slerp(Quaternion.identity,wrist,Ease(.09f,.316f,t)*Ease(.954f,.744f,t));
                         }
                     }
                 }
-                foreach(var pair in skins)pair.skin.BakeMesh(pair.baked);
+                foreach(var pair in skins){
+                    pair.skin.BakeMesh(pair.baked);
+                    if(cmd=="Beg" && pair.skin.name=="BodyFur")
+                        GesturePaw(pair.baked,spine.Find("Foot 1"),spread);
+                }
                 cam.Render();RenderTexture.active=rt;
                 pic.ReadPixels(new Rect(0,0,448,448),0,0);pic.Apply();
                 File.WriteAllBytes("Frames/"+cmd+i.ToString("D3")+".png",pic.EncodeToPNG());

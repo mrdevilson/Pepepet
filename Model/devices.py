@@ -67,5 +67,3 @@ def build(patch,oval):
         lens(20,(s*.392+.004,.055,.088),(.011,.103,.004),.003,-.54)
         lens(12,(s*.71,.126,.061),(.02,.02,.012),.011)
         rounded('Shades',5,(s*.734,.099,-.539),(.03,.03,.36),.026)
-    # Rounded extended digit, posed toward the open mouth in world space.
-    oval('Point',1,(0,0,.145),(.077,.077,.217))

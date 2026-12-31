@@ -1,5 +1,5 @@
 """Curved lips and a skinned oral cavity, plus secondary motion after IK."""
-from math import sin,pi
+from math import pi
 from scipy.spatial.transform import Rotation
 import numpy as np
 
@@ -92,14 +92,33 @@ def finish(name,t,ids,tr,q,scale):
         beat=window(.355,.41,.43,.506)+window(.585,.645,.67,.746)
         tr[ids['UpperLip']]+=[0,.059*window(.098,.256,.821,.95),.005*gape]
         tr[ids['LowerLip']]+=[0,-.182*gape-.023*beat,-.035*gape]
-        digit=ids['Point']
-        point=window(.175,.338,.75,.875)
-        finger=tr[ids['PawR']]+np.array([-.092,.068,.086])
-        end=origin+head.apply([-.025-.071*beat,-.364-.011*beat,.941-.072*beat])
-        direction=end-finger
-        z=direction/np.linalg.norm(direction)
-        x=np.cross([0,1,0],z)
-        x/=np.linalg.norm(x)
-        q[digit]=Rotation.from_matrix(np.column_stack([x,np.cross(z,x),z])).as_quat()
-        tr[digit]=finger
-        scale[digit]=max(.0001,point)*np.array([1.,1.,min(1.88,np.linalg.norm(direction)/.36)])
+
+# These are joints in the original paw, in its local space. The rest
+# fingertip belongs to the inner toe of the three-lobed shape in paw_field.
+KNUCKLE=np.array([-.121,-.022,.044])
+FINGERTIP=np.array([-.173,-.033,.276])
+FOLD=np.array([.07,-.022,.058])
+
+def point_paw(t,local,ids,tr,angles,paw,window):
+    lift=window(.086,.329,.73,.953)
+    spread=window(.18,.337,.705,.856)
+    tap=window(.355,.41,.43,.506)+window(.585,.645,.67,.746)
+    # Open the knuckle on a fixed radius and flex the other toes under
+    # the palm. Neither the paw nor a digit is scaled at any point.
+    link=np.array([.084,-.128,.031])
+    joint=ids['Point']
+    turn=Rotation.from_rotvec(np.array([-.6,-.8,0])*spread*.78)
+    tr[joint]+=turn.apply(link)-link
+    angles[joint]=np.array([-9.,-34.,-7.])*spread
+    angles[ids['Curl']]=np.array([30.,0.,-6.])*spread
+    def rotate(a):return Rotation.from_euler('xyz',a,degrees=True)
+    wrist=np.array([-51.+6*tap,-12.-3*tap,8.-5*tap])
+    toe=tr[joint]+rotate(angles[joint]).apply(FINGERTIP-KNUCKLE)
+    head=ids['Head']
+    goal=tr[head]+rotate(angles[head]).apply([.154-.079*tap,-.393+.029*tap,1.023-.137*tap])
+    reach=goal-rotate(wrist).apply(toe)
+    # The elbow swings out as the paw comes up and eases back on release.
+    arc=np.array([.14,-.039,.076])*4*lift*(1-lift)
+    delta=lift*(reach-local[ids['PawR']])+arc
+    paw('R',*delta,wrist[0]*lift,wrist[2]*lift)
+    angles[ids['PawR'],1]=wrist[1]*lift
